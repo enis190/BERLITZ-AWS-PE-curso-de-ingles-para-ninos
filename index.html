@@ -1,22 +1,630 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 
+
+
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Berlitz Perú - Summer Program Kids 2027</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingles para niños - Kids&Teens</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon-32x32.png">
+    <style>
+        .jm-loadingpage {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 999999999;
+            background-color: #004FEF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-left: 50px;
+            padding-right: 50px;
+        }
 
-    <link rel="icon" type="image/x-icon" href="assets/img/favicon-32x32.png" />
+        .jm-loadingpage table {
+            text-align: center;
+        }
 
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/revolution/navigation.min.css" />
-    <link rel="stylesheet" href="assets/css/revolution/settings.min.css" />
-    <link rel="stylesheet" href="assets/css/cmln-style.css" />
+        /* Menú mobile: solo las 3 líneas, a la izquierda y sin barra azul */
+        @media (max-width: 991.98px) {
+            #header_page {
+                background-color: transparent;
+                pointer-events: none;
+            }
+
+            #header_page .call {
+                position: static;
+            }
+
+            #header_page .call .btn-menu {
+                left: 15px;
+                right: auto;
+                top: 15px;
+                width: 44px;
+                height: 44px;
+                line-height: 44px;
+                font-size: 1.8rem;
+                color: #004FEF;
+                background-color: transparent;
+                cursor: pointer;
+                pointer-events: auto;
+                /* Borde claro para que se vea sobre las secciones azules */
+                filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body .banner_principal .persona img.personas_mob {
+                margin-top: 0;
+            }
+        }
+
+        /* Tablet: banner completo, con altura proporcional a la imagen (2816x1440) */
+        @media (min-width: 768px) and (max-width: 1279.98px) {
+            body .banner_principal .fondo {
+                padding-top: 51.14%;
+            }
+
+            body .banner_principal .persona img.personas_mob {
+                display: none;
+            }
+        }
+
+        /* Sección nube (debajo del formulario).
+           En desktop todo escala junto: la nube mide 80em de ancho */
+        .seccion_nube {
+            background-color: #E2C0FF;
+            overflow: hidden;
+        }
+
+        .seccion_nube .nube {
+            position: relative;
+            width: 80em;
+            margin: 0 auto;
+            font-size: min(13.8px, .978vw);
+            color: #001392;
+        }
+
+        .seccion_nube .nube_fondo {
+            position: relative;
+            height: 33em;
+            padding-top: 2.6em;
+            text-align: center;
+            background: url('https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube-verde.png') center top / 100% 100% no-repeat;
+        }
+
+        .seccion_nube p {
+            margin: 0;
+            color: inherit;
+        }
+
+        /* Anula los estilos globales de p span */
+        .seccion_nube span {
+            color: inherit;
+            font-family: inherit;
+            font-size: inherit;
+            font-style: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+        }
+
+        .seccion_nube .linea {
+            display: block;
+        }
+
+        .seccion_nube i {
+            font-family: 'IBMPlexSans-MediumItalic';
+            font-style: normal;
+        }
+
+        .seccion_nube b {
+            font-family: 'IBMPlexSans-Bold';
+            font-weight: normal;
+        }
+
+        .seccion_nube .nube_intro {
+            font-family: 'IBMPlexSans-Bold';
+            font-size: 2.2em;
+            line-height: 1.14;
+            transform: translateX(-1em);
+        }
+
+        .seccion_nube .nube_titulo {
+            position: relative;
+            z-index: 0;
+            font-family: 'IBMPlexSans-Bold';
+            font-size: 3.95em;
+            line-height: .88;
+            margin-top: .4em;
+            transform: translateX(-.5em);
+        }
+
+        .seccion_nube .resaltado {
+            position: relative;
+        }
+
+        .seccion_nube .resaltado::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: .1em;
+            bottom: .05em;
+            left: -.08em;
+            right: -.12em;
+            border-radius: .22em;
+            background-color: #FB6AAF;
+            transform: rotate(-1.2deg);
+        }
+
+        .seccion_nube .inclinada {
+            font-family: 'IBMPlexSans-MediumItalic';
+            transform: rotate(-3.5deg);
+            margin-top: .35em;
+        }
+
+        .seccion_nube .divierte {
+            margin-top: .1em;
+            transform: translateX(2.1em);
+        }
+
+        .seccion_nube .divierte i {
+            font-size: .66em;
+        }
+
+        .seccion_nube .nube_celular,
+        .seccion_nube .nube_microfono,
+        .seccion_nube .nube_punta {
+            position: absolute;
+        }
+
+        .seccion_nube .nube_celular {
+            width: 5.6em;
+            left: 15em;
+            top: 17.1em;
+        }
+
+        .seccion_nube .nube_microfono {
+            width: 9.8em;
+            left: 62.6em;
+            top: 11.3em;
+        }
+
+        .seccion_nube .nube_punta {
+            width: 8em;
+            left: 10.7em;
+            top: 31.4em;
+        }
+
+        .seccion_nube .nube_cierre {
+            font-family: 'IBMPlexSans-Regular';
+            font-size: 2.2em;
+            line-height: 1.05;
+            text-align: right;
+            color: #00287A;
+            padding: .95em 1.2em 1.4em 0;
+        }
+
+        @media (max-width: 767.98px) {
+            /* 1em = 1% del ancho de pantalla, con tope en 540px */
+            .seccion_nube .nube {
+                width: 100em;
+                font-size: min(1vw, 5.4px);
+            }
+
+            .seccion_nube .linea {
+                white-space: nowrap;
+            }
+
+            .seccion_nube .nube_fondo {
+                z-index: 0;
+                height: auto;
+                padding: 11.6em 0 17em;
+                background: none;
+            }
+
+            .seccion_nube .nube_fondo::before {
+                content: '';
+                position: absolute;
+                z-index: -1;
+                top: 3.3em;
+                bottom: 0;
+                left: -20em;
+                right: -4em;
+                border-radius: 14em;
+                background-color: #03DFC3;
+                transform: rotate(-3.2deg);
+            }
+
+            .seccion_nube .nube_intro {
+                font-size: 5.8em;
+                line-height: 1.16;
+                transform: none;
+            }
+
+            .seccion_nube .nube_intro .linea,
+            .seccion_nube .nube_cierre .linea {
+                display: inline;
+            }
+
+            .seccion_nube .nube_titulo {
+                font-size: 10.5em;
+                line-height: .92;
+                margin-top: .48em;
+                transform: none;
+            }
+
+            .seccion_nube .resaltado {
+                position: static;
+            }
+
+            .seccion_nube .resaltado::before {
+                display: none;
+            }
+
+            .seccion_nube .resaltado_mob {
+                position: relative;
+            }
+
+            .seccion_nube .resaltado_mob::before {
+                content: '';
+                position: absolute;
+                z-index: -1;
+                top: .1em;
+                bottom: .05em;
+                left: -1.2em;
+                right: -.42em;
+                border-radius: .25em;
+                background-color: #FB6AAF;
+                transform: rotate(-1.2deg);
+            }
+
+            .seccion_nube .inclinada {
+                margin-top: .2em;
+            }
+
+            .seccion_nube .divierte {
+                margin-top: .15em;
+                transform: none;
+            }
+
+            .seccion_nube .nube_celular {
+                width: 16em;
+                left: 2.5em;
+                top: 74em;
+            }
+
+            .seccion_nube .nube_microfono {
+                width: 20.3em;
+                left: auto;
+                right: 0;
+                top: 78em;
+            }
+
+            .seccion_nube .nube_punta {
+                width: 19em;
+                left: 19.7em;
+                top: auto;
+                bottom: -9.1em;
+            }
+
+            .seccion_nube .nube_cierre {
+                font-size: 5.8em;
+                line-height: 1.04;
+                padding: 2.1em 1.94em 1.15em 0;
+            }
+        }
+
+        /* Sección testimonio: Te presentamos a Salvador */
+        .testimonio_nuevo.seccion_testimonio {
+            background: #E2C0FF;
+            padding: 24px 0 0;
+        }
+
+        .testimonio_nuevo .testimonio_fondo {
+            background-color: #E9F9FF;
+            border-radius: 58px 58px 0 0;
+            padding: 42px 0 44px;
+        }
+
+        .testimonio_nuevo .container {
+            width: 92%;
+            max-width: 1005px;
+        }
+
+        .testimonio_nuevo.seccion_testimonio .container h2 {
+            font-size: clamp(30px, 3.9vw, 55px);
+            line-height: .98;
+            margin: 0 0 8px;
+        }
+
+        .testimonio_nuevo.seccion_testimonio .container p {
+            font-family: 'IBMPlexSans-Regular';
+            font-size: clamp(16px, 1.28vw, 18px);
+            line-height: 1.35;
+            max-width: 420px;
+            margin: 0;
+        }
+
+        .testimonio_nuevo.seccion_testimonio .container p span {
+            display: inline-block;
+            font-size: 1.25em;
+            line-height: 1;
+            padding: .36em .75em .4em .4em;
+            border-radius: 2em;
+            background-color: #FB6AAF;
+        }
+
+        .testimonio_nuevo .yt-carousel {
+            max-width: 380px;
+            margin: 0 0 0 auto;
+        }
+
+        .testimonio_nuevo .yt-carousel::before {
+            display: none;
+        }
+
+        /* Botón de play: solo el triángulo amarillo */
+        .testimonio_nuevo .yt-carousel .yt-play {
+            background: none;
+        }
+
+        .testimonio_nuevo .yt-carousel .yt-play::before {
+            width: 40px;
+            height: 44px;
+            border: 0;
+            margin: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M4 4L36 22L4 40Z' fill='%23FBD807' stroke='%23FBD807' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        @media (min-width: 576px) {
+            .testimonio_nuevo.seccion_testimonio .container iframe {
+                height: auto;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .testimonio_nuevo .testimonio_fondo {
+                border-radius: 36px 36px 0 0;
+                padding: 36px 0 40px;
+            }
+
+            .testimonio_nuevo.seccion_testimonio .container .texto {
+                padding: 0 10px 28px;
+            }
+
+            .testimonio_nuevo.seccion_testimonio .container h2 {
+                font-size: clamp(32px, 10vw, 46px);
+                text-align: center;
+            }
+
+            .testimonio_nuevo.seccion_testimonio .container p {
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .testimonio_nuevo .yt-carousel {
+                margin: 0 auto;
+            }
+        }
+
+        /* Sección curso: Un programa diseñado para ellos */
+        .curso_nuevo.seccion_curso {
+            background: #004FEF;
+            color: #fff;
+            padding: 56px 0;
+        }
+
+        .curso_nuevo .curso_grid {
+            display: grid;
+            grid-template-columns: 22.7% minmax(0, 1fr);
+            column-gap: 8.2%;
+            width: 92%;
+            max-width: 1244px;
+            margin: 0 auto;
+        }
+
+        .curso_nuevo .curso_marca {
+            padding-top: 26px;
+            text-align: center;
+        }
+
+        .curso_nuevo .curso_logo {
+            width: 100%;
+            max-width: 282px;
+            margin: 0 auto 34px;
+        }
+
+        .curso_nuevo .curso_sello {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 22px 12px 16px;
+            border-radius: 20px;
+            background-color: #02D2C7;
+            color: #00287A;
+            font-family: 'IBMPlexSans-Bold';
+            font-size: 18px;
+            line-height: 1.25;
+            text-align: left;
+        }
+
+        .curso_nuevo .curso_sello i {
+            font-size: 30px;
+        }
+
+        .curso_nuevo .curso_titulo {
+            margin: 0 0 24px;
+            color: #fff;
+            font-family: 'IBMPlexSans-Bold';
+            font-size: 24px;
+            line-height: 1.2;
+        }
+
+        .curso_nuevo .curso_tarjetas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px 24px;
+        }
+
+        .curso_nuevo .curso_tarjeta {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 15px;
+            border-radius: 16px;
+            background-color: #fff;
+        }
+
+        .curso_nuevo .curso_tarjeta img {
+            flex: none;
+            width: 131px;
+        }
+
+        .curso_nuevo .curso_tarjeta p {
+            margin: 0;
+            padding-top: 5px;
+            color: #00287A;
+            font-family: 'IBMPlexSans-Regular';
+            font-size: 18px;
+            line-height: 1.33;
+        }
+
+        .curso_nuevo .curso_tarjeta b {
+            font-family: 'IBMPlexSans-Bold';
+            font-weight: normal;
+        }
+
+        .curso_nuevo .curso_cierre {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .curso_nuevo .curso_frase {
+            margin: 0;
+            color: #fff;
+            font-family: 'IBMPlexSans-Regular';
+            font-size: 24px;
+            line-height: 1.2;
+        }
+
+        .curso_nuevo .curso_frase b {
+            display: block;
+            font-family: 'IBMPlexSans-Bold';
+            font-weight: normal;
+            font-size: 92px;
+            line-height: .88;
+        }
+
+        .curso_nuevo .curso_boton {
+            flex: none;
+            width: 300px;
+            max-width: 100%;
+        }
+
+        .curso_nuevo .curso_boton img {
+            width: 100%;
+        }
+
+        @media (max-width: 1279.98px) {
+            .curso_nuevo .curso_grid {
+                column-gap: 5%;
+            }
+
+            .curso_nuevo .curso_tarjeta img {
+                width: 100px;
+            }
+
+            .curso_nuevo .curso_tarjeta p {
+                font-size: 16px;
+            }
+
+            .curso_nuevo .curso_sello {
+                gap: 10px;
+                padding: 12px 14px;
+                font-size: 16px;
+                white-space: nowrap;
+            }
+
+            .curso_nuevo .curso_frase {
+                font-size: 20px;
+            }
+
+            .curso_nuevo .curso_frase b {
+                font-size: 76px;
+            }
+
+            .curso_nuevo .curso_boton {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .curso_nuevo .curso_grid {
+                display: block;
+            }
+
+            .curso_nuevo .curso_marca {
+                padding: 0 0 36px;
+            }
+
+            .curso_nuevo .curso_logo {
+                max-width: 240px;
+                margin-bottom: 24px;
+            }
+
+            .curso_nuevo .curso_titulo {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .curso_nuevo.seccion_curso {
+                padding: 40px 0;
+            }
+
+            .curso_nuevo .curso_tarjetas {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .curso_nuevo .curso_cierre {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .curso_nuevo .curso_frase {
+                font-size: 20px;
+            }
+
+            .curso_nuevo .curso_frase b {
+                font-size: clamp(60px, 19vw, 92px);
+            }
+
+            .curso_nuevo .curso_boton {
+                width: 270px;
+            }
+        }
+    </style>
+
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/revolution/navigation.min.css">
+    <link rel="stylesheet" href="assets/css/revolution/settings.min.css">
+    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202601">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.5.1/css/all.css">
+    <link rel="stylesheet" href="assets/fontawesome-free-7.2.0-web/css/all.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" type="text/css" href="assets/slick/slick.min.css" />
-    <link rel="stylesheet" type="text/css" href="assets/slick/slick-theme.min.css" />
 
+    <!-- slick -->
+    <link rel="stylesheet" type="text/css" href="assets/slick/slick.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/slick/slick-theme.min.css">
 
 
     <!-- Google Tag Manager -->
@@ -24,34 +632,40 @@
         (function (w, d, s, l, i) {
             w[l] = w[l] || [];
             w[l].push({
-                "gtm.start": new Date().getTime(),
-                event: "gtm.js",
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
             });
             var f = d.getElementsByTagName(s)[0],
                 j = d.createElement(s),
-                dl = l != "dataLayer" ? "&l=" + l : "";
+                dl = l != 'dataLayer' ? '&l=' + l : '';
             j.async = true;
-            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
             f.parentNode.insertBefore(j, f);
-        })(window, document, "script", "dataLayer", "GTM-PGFZW8S");
+        })(window, document, 'script', 'dataLayer', 'GTM-PGFZW8S');
     </script>
     <!-- End Google Tag Manager -->
+
+
+
+
 </head>
 
-<body>
+<body onload="loaded();">
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGFZW8S" height="0" width="0"
-            style="display: none; visibility: hidden"></iframe></noscript>
+            style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <div class="t_header"></div>
 
     <!-- loader -->
-    <div class="jm-loadingpage">
+    <div class="jm-loadingpage ">
         <table border="0">
             <tr>
                 <td>
-                    <img class="img-fluid" src="assets/img/berlitz-logo.png" loading="lazy" />
+                    <img class="img-fluid" src="assets/img/berlitz-logo.png" loading="lazy">
                 </td>
             </tr>
             <tr>
@@ -61,8 +675,9 @@
     </div>
     <!-- end loader -->
 
+
     <!-- Para bordes redondeados en poligonos -->
-    <svg style="visibility: hidden; position: absolute" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
+    <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg"
         version="1.1">
         <defs>
             <filter id="round">
@@ -75,125 +690,45 @@
     </svg>
 
 
+    <!-- <div class="d-none d-md-block">
+        <img class="img-fluid cintillo_desk"
+            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/CINTILLO_DESK-1.gif"
+            alt="ingles para niños">
+    </div> -->
 
-
-
-    <!-- header -->
-    <div id="header_page" class="container-fluid header">
-        <div class="container mt-4">
-            <div class="row">
-                <div class="col-4 col-md-2 logo d-block d-sm-none">
-                    <picture>
-                        <source srcset="assets/img/berlitz-logo.png" type="image/png" />
-                        <img class="img-fluid" data-src="assets/img/berlitz-logo.png" loading="lazy" />
-                    </picture>
-                </div>
-                <div class="col-md-5 offset-md-3 call">
-                    <a id="btn-menu-xs-abrir" class="btn-menu d-block d-lg-none"><i class="fa-solid fa-bars"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end header -->
-
-
-
-
-
-    <div id="slider_page" class="container-fluid cmln-slider header2"></div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12" style="padding: 0px">
-                <a href="javascript:click_section('formulario')">
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Kids_Desktop_banner.png"
-                        alt="" class="img-fluid d-none d-sm-block" style="width: 100%" />
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner_kids_mob.png"
-                        alt="" class="img-fluid d-block d-sm-none" style="width: 100%" />
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="barra_inferior_banner2" style="background-color: #0013b9;">
-        <div class="reveal_div reveal reveal_scale_2"> <span class="bolder">Taller de inglés de verano para niños</span> <span class="d-none d-sm-block"></span></div>
-    </div>
-
-
-
-    <!-- INFO -->
-    <div id="slider_page" class="container-fluid cmln-slider"></div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12" style="padding: 0px">
-                <a href="javascript:click_section('crash')">
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/info_programa.png"
-                        alt="" class="img-fluid d-none d-sm-block" style="width: 100%" />
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/info_kids_mob.png"
-                        alt="" class="img-fluid d-block d-sm-none" style="width: 100%" />
-                </a>
-            </div>
-        </div>
-    </div>
-    <!-- END INFO -->
-
-
-    <!-- MENU -->
-    <div class="container-fluid c-menu d-none d-lg-block">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-12">
-                    <ul>
-                        <!-- <li>
-                                <a
-                                    href="javascript:click_section('promos')"
-                                    class="i_menu menu_1">Promoción</a>
-                            </li> -->
-
-                        <li>
-                            <a href="javascript:click_section('header')" class="i_menu menu_2">Inicio</a>
-                        </li>
-                        <li>
-                            <a href="javascript:click_section('formulario')" class="i_menu menu_4">Registrarse</a>
-                        </li>
-                        <li>
-                            <a href="javascript:click_section('header')" class="i_menu menu_5">Programa</a>
-                        </li>
-                        <li>
-                            <a href="javascript:click_section('slider2')" class="i_menu menu_6">Más información</a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- END MENU -->
 
     <!-- menu xs -->
-    <div id="div_menu_xs" class="container menu-xs">
+    <div id="div_menu_xs" class="container menu-xs ">
         <div class="container">
-            <div class="row">
+            <div class="row ">
+
+
+
                 <div class="col-12 item cerrar">
                     <i id="btn-menu-xs-cerrar" class="fa-solid fa-circle-xmark fa-cmln"></i>
                 </div>
-                <!-- <div class="col-12 item">
-                        <a href="javascript:click_section('promos')" class="i_menu menu_1">Promoción</a>
-                    </div> -->
-
-
-                <div class="col-12 item">
-                    <a href="javascript:click_section('header2')" class="i_menu menu_2">Inicio</a>
+                <!--<div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_facts')" class="i_menu menu_1 ">Facts</a>
+                </div>-->
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_testimonio')" class="i_menu menu_1 ">Testimonial</a>
                 </div>
-                <div class="col-12 item">
-                    <a href="javascript:click_section('formulario')" class="i_menu menu_3">Registrarse</a>
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_como_logramos')"
+                        class="i_menu menu_2 ">Características</a>
                 </div>
-                <div class="col-12 item">
-                    <a href="javascript:click_section('header2')" class="i_menu menu_5">Programa</a>
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_curso')" class="i_menu menu_3 ">Curso</a>
                 </div>
-                <div class="col-12 item">
-                    <a href="javascript:click_section('slider2')" class="i_menu menu_6">Más información</a>
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('metodo')" class="i_menu menu_5 ">Método Berlitz</a>
                 </div>
-                
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_nube')" class="i_menu menu_6 ">Beneficios</a>
+                </div>
+                <div class="col-12 item ">
+                    <a href="javascript:click_section('seccion_formulario')" class="i_menu menu_9 ">Registrate</a>
+                </div>
             </div>
         </div>
     </div>
@@ -202,121 +737,894 @@
 
 
 
-    <!-- FORM -->
-    <div class="container-fluid formulario">
-        <div class="container-lg c-container">
-            <div class="row row-nube">
-                <div class="col-md-12 nube"></div>
+    <!-- <div class="d-block d-md-none container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-12">
+                <img class="img-fluid cintillo_mob"
+                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/CINTILLO_MOB-2.gif"
+                    alt="">
             </div>
-            <div class="row">
-                <div class="col-sm-4 col-lg-3 offset-lg-1 txt fade-in-left text-center">
-                    <article class="reveal reveal_left_1">
-                        <div class="promo">
-                            <p class="promo-top">¡Registra a tu hij@</p>
-                            <p class="promo-ahora">ahora!</p>
+        </div>
+    </div>
+ -->
 
-                            <div class="promo-circle">
-                                <span class="promo-tag">PREVENTA</span>
-                                <span class="promo-hasta">HASTA</span>
-                                <span class="promo-num">32<span class="promo-pct">%</span></span>
-                                <span class="promo-dscto">DSCTO.*</span>
+
+
+
+
+    <!-- Banner Principal -->
+    <div class="banner_principal">
+
+        <div class="fondo"
+            style="background-image: url('https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-desk-7-13.png'); background-size: cover; position: relative;">
+
+            <!-- Enlace al formulario (desktop) -->
+            <a href="javascript:click_section('seccion_formulario')" class="d-none d-md-block"
+                aria-label="Ir al formulario"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5;"></a>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 order-md-last">
+                        <!-- <div class="descuento">
+                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
+                                alt="">
+                        </div>  -->
+                        <div class="persona">
+                            <!-- <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/boy-7%201.png"
+                                class="personas_dsk" style="width:400px;"> -->
+                            <a href="#form_principal">
+                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-mob-7-13.png"
+                                    class="personas_mob" alt=""></a>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-3 order-md-last">
+                         <div class="descuento">
+                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
+                                alt="">
+                        </div>  
+                        <div class="lanzamiento d-none d-md-block">
+                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201200.png"
+                                class="" style="max-width:250px;">
+
+                        </div>
+                    </div> -->
+                    <!-- <div class="col-md-6 order-md-1">
+                         <div class="tienes_el_talento">
+                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-principal-tienes-talento.png" alt="">
+                     </div>
+                        <div class="left_side left_side_static d-none d-md-block">
+                            <div class="subtitulo">
+                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201196.png"
+                                    class="imagen_express"><br>
+                                 <span>
+                                    <div class="flecha"><img
+                                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/flecha-amarilla.png"
+                                            alt=""></div>
+                                </span> 
+                            </div>
+
+                            <div class="img_clases_de_ingles d-none d-md-block">
+                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201189.png"
+                                    alt="">
+                            </div>
+                            <div class="cta img-fluid">
+                                <a href="javascript:click_section('seccion_formulario')">
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/btn-kids-pe.png"
+                                        alt="">
+                                </a>
                             </div>
                         </div>
 
-                    </article>
+                    </div> -->
+                    <div class="order-md-last d-none d-md-block">
+                        <!-- <div class="descuento">
+                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
+                                alt="">
+                        </div> -->
+                        <!-- <div class="envivo">
+                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/profesor_en_vivo.png"
+                                class="">
+
+                        </div> -->
+                    </div>
+
+
                 </div>
-                <div class="col-sm-7 offset-sm-1 c-hs-form fade-in-right">
-                    <p class="completaform">
-                        Completa el formulario y<br>
-                        <span class="completa-resaltado">recibe un email con toda la info del programa.</span>
-                    </p>
-                    <!-- FORM HS -->
-                    <div id="hs_form_target_widget_1614708359277"></div>
 
-                    <script
-                        src="https://peru.berlitzuavp.live/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
 
-                    <script data-hs-allowed="true" src="https://peru.berlitzuavp.live/_hcms/forms/v2.js"></script>
 
-                    <script data-hs-allowed="true">
-                        var options = {
-                            portalId: "9068661",
-                            formId: "5f6b0774-67bb-40e8-8c79-16f33c52e327",
-                            formInstanceId: "673",
-                            pageId: "153646615830",
-                            region: "na1",
+            </div>
+        </div>
+        <!-- <div class="barra_inferior_banner" style="background-color: #0052F0;">
+            Curso de inglés para niños de 9 a 12 años
+        </div> -->
 
-                            pageName: "Berlitz Per\u00FA - Inglés Intensivo",
+    </div>
 
-                            redirectUrl: "https://berlitz-marketing.com.pe/gracias",
 
-                            css: "",
-                            target: "#hs_form_target_widget_1614708359277",
+    <!-- Banner Principal Fin -->
 
-                            contentType: "landing-page",
 
-                            formsBaseUrl: "/_hcms/forms/",
 
-                            formData: {
-                                cssClass: "hs-form stacked hs-custom-form",
-                            },
-                            onFormReady: function ($form) {
-                                $(".hs-fieldtype-intl-phone select").val("PE");
-                                $(".hs-fieldtype-intl-phone select").trigger("change");
-                            },
-                        };
 
-                        options.getExtraMetaDataBeforeSubmit = function () {
-                            var metadata = {};
+    <!--<div class="container-fluid banner_principal_temp">
+        <div class="row">
+            <div class="col-12" style="padding: 0px;">
+                <a href="javascript:click_section('seccion_formulario')">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-landing-grupales-banner-principal-desktop.png" alt="" class="img-fluid d-none d-sm-block" style="width: 100%;">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-landing-grupales-banner-principal-mobile.png" alt="" class="img-fluid d-block d-sm-none"
+                        style="width: 100%;">
+                </a>
 
-                            if (hbspt.targetedContentMetadata) {
-                                var count = hbspt.targetedContentMetadata.length;
-                                var targetedContentData = [];
-                                for (var i = 0; i < count; i++) {
-                                    var tc = hbspt.targetedContentMetadata[i];
-                                    if (tc.length !== 3) {
-                                        continue;
-                                    }
-                                    targetedContentData.push({
-                                        definitionId: tc[0],
-                                        criterionId: tc[1],
-                                        smartTypeId: tc[2],
-                                    });
-                                }
-                                metadata["targetedContentMetadata"] =
-                                    JSON.stringify(targetedContentData);
-                            }
+            </div>
+        </div>
+    </div>-->
 
-                            return metadata;
-                        };
+    <!-- MENU -->
+    <div class="seccion_menu_desktop d-none d-lg-block">
 
-                        hbspt.forms.create(options);
-                    </script>
-                    <!-- END FORM HS -->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    <ul>
+                        <!-- <li><a href="javascript:click_section('seccion_facts')" class="i_menu menu_1 " id="btn_facts">Facts</a></li>-->
+                        <li><a href="javascript:click_section('seccion_testimonio')" class="i_menu menu_1 "
+                                id="btn_testimomnios">Testimonial</a></li>
+                        <li><a href="javascript:click_section('seccion_como_logramos')" class="i_menu menu_2 "
+                                id="btn_como_logramos">Características</a></li>
+                        <li><a href="javascript:click_section('seccion_curso')" class="i_menu menu_3 "
+                                id="btn_curso">Curso</a></li>
+                        <li><a href="javascript:click_section('metodo')" class="i_menu menu_5 " id="btn_metodo">Método
+                                Berlitz</a></li>
+                        <li><a href="javascript:click_section('seccion_nube')" class="i_menu menu_6 "
+                                id="btn_beglobal">Beneficios</a></li>
+                        <li><a href="javascript:click_section('seccion_formulario')" class="i_menu menu_9 "
+                                id="btn_registrate">Regístrate</a></li>
+                    </ul>
                 </div>
             </div>
         </div>
+
+    </div>
+    <!-- END MENU -->
+
+
+    <!-- FORM -->
+    <div class="seccion_formulario formulario" id="form_principal"
+        style="background-image: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/kidteens-bg-FORM.png);">
+        <div class="container-fluid ">
+            <div class="container-lg">
+                <div class="row">
+                    <div class="col-md-5 d-none d-sm-block">
+                        <article class="">
+                            <p class="completa">
+                                Regístrate <br> <span> y aprovecha hasta 6 cuotas sin
+                                    intereses</span>
+                            </p>
+
+                            <div class="tarjeta">
+                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/BBVA-BCP.png"
+                                    alt="">
+                            </div>
+
+                            <p class="completa completa_2">
+
+                                ¡Activa su inglés <br><span>ahora!</span>
+                            </p>
+
+                        </article>
+                    </div>
+                    <div class="col-md-7 contenedor_caja_form">
+
+
+                        <div class="caja">
+                            <div class="txt d-block d-sm-none">
+                                <p class="completa">
+                                    Regístrate <span>y aprovecha hasta 6 cuotas sin
+                                        intereses</span>
+                                </p>
+
+                                <div class="tarjeta">
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-grupales-tarjetas.png"
+                                        alt="">
+                                </div>
+
+                                <p class="completa completa_2">
+
+                                    ¡Activa su inglés <span>ahora!</span>
+                                </p>
+                            </div>
+
+                            <div class="c-hs-form">
+
+
+                                <!-- FORM HS -->
+                                <div id="hs_form_target_widget_1614708359277"></div>
+
+                                <script
+                                    src="https://peru.berlitzuavp.live/hs/hsstatic/cos-i18n/static-1.53/bundles/project.js"></script>
+
+                                <!--[if lte IE 8]>
+                <script charset="utf-8" src="https://js.hsforms.net/forms/v2-legacy.js"></script>
+                <![endif]-->
+
+                                <script data-hs-allowed="true"
+                                    src="https://peru.berlitzuavp.live/_hcms/forms/v2.js"></script>
+
+                                <script data-hs-allowed="true">
+                                    var options = {
+                                        portalId: '9068661',
+                                        formId: '2776cca9-2d9d-47c9-a784-b1c64304ae86',
+                                        formInstanceId: '4595',
+                                        pageId: '114415670820',
+                                        region: 'na1',
+
+
+
+
+                                        pageName: "Berlitz Per\u00FA - Kids",
+
+
+                                        redirectUrl: "https://berlitz-marketing.com.pe/gracias-Kids",
+
+
+
+
+
+                                        css: '',
+                                        target: '#hs_form_target_widget_1614708359277',
+
+
+
+
+
+                                        contentType: "landing-page",
+
+
+
+                                        formsBaseUrl: '/_hcms/forms/',
+
+
+
+                                        formData: {
+                                            cssClass: 'hs-form stacked hs-custom-form'
+                                        },
+                                        onFormReady: function ($form) {
+                                            $('.hs-fieldtype-intl-phone select').val('PE');
+                                            $('.hs-fieldtype-intl-phone select').trigger('change');
+                                        }
+                                    };
+
+                                    options.getExtraMetaDataBeforeSubmit = function () {
+                                        var metadata = {};
+
+
+                                        if (hbspt.targetedContentMetadata) {
+                                            var count = hbspt.targetedContentMetadata.length;
+                                            var targetedContentData = [];
+                                            for (var i = 0; i < count; i++) {
+                                                var tc = hbspt.targetedContentMetadata[i];
+                                                if (tc.length !== 3) {
+                                                    continue;
+                                                }
+                                                targetedContentData.push({
+                                                    definitionId: tc[0],
+                                                    criterionId: tc[1],
+                                                    smartTypeId: tc[2]
+                                                });
+                                            }
+                                            metadata["targetedContentMetadata"] = JSON.stringify(targetedContentData);
+                                        }
+
+                                        return metadata;
+                                    };
+
+                                    hbspt.forms.create(options);
+                                </script>
+                                <!-- END FORM HS -->
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
     <!-- END FORM -->
 
-    <!-- INFO-2 -->
-    <div id="slider_page2" class="container-fluid cmln-slider slider2"></div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12" style="padding: 0px">
-                <a href="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/pdf/Brochure_%20Summer_2027.pdf"
-                    target="_blank">
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/info2_desk.png"
-                        alt="" class="img-fluid d-none d-sm-block" style="width: 100%" />
-                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/info2_kids_mob.png"
-                        alt="" class="img-fluid d-block d-sm-none" style="width: 100%" />
-                </a>
+
+    <!-- Nube: aprende jugando -->
+    <section class="seccion_nube">
+        <div class="nube">
+            <div class="nube_fondo">
+                <p class="nube_intro">
+                    <span class="linea"><i>En</i> Berlitz, <i>tu hijo</i> construye su <br class="d-md-none">base en inglés</span>
+                    <span class="linea">desde lo cotidiano, <br class="d-md-none"><i>tal como</i> conversa en casa.</span>
+                </p>
+                <p class="nube_titulo">
+                    <span class="linea">A través <span class="resaltado">de <br class="d-md-none"><span class="resaltado_mob">juegos,</span></span></span>
+                    <span class="linea">dinámicas y <br class="d-md-none">charlas reales,</span>
+                    <span class="linea">siempre en <br class="d-md-none">inglés,</span>
+                    <span class="linea inclinada">gana seguridad <br class="d-md-none">mientras</span>
+                    <span class="linea divierte"><i>se</i> divierte.</span>
+                </p>
+                <img class="nube_celular" alt=""
+                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-celu.png">
+                <img class="nube_microfono" alt=""
+                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-microf.png">
+                <svg class="nube_punta" viewBox="0 0 80 40" aria-hidden="true">
+                    <path d="M0 0H80V3L50 35Q40 44 30 35L0 7Z" fill="#03DFC3" />
+                </svg>
+            </div>
+            <p class="nube_cierre">
+                <span class="linea">Así lo que empieza en una <br class="d-md-none"><b>clase online</b> lo conduce hacia <br class="d-md-none">un</span>
+                <span class="linea"><b>mundo más grande.</b></span>
+            </p>
+        </div>
+    </section>
+    <!-- END Nube -->
+
+
+
+
+    <!-- Grupo de Edades  -->
+
+
+
+    <!-- <section class="seccion_grupo_edades">
+        <div class="arco_superior">
+            <svg width="1408" height="209" viewBox="0 0 1408 209" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M1484 0C1484 55.2976 1401.61 108.33 1254.96 147.432C1108.3 186.533 909.399 208.5 702 208.5C494.601 208.5 295.696 186.533 149.043 147.432C2.3891 108.33 -80 55.2977 -80 3.14826e-05L702 0L1484 0Z"
+                    fill="#3CDF86" />
+            </svg>
+            <div class="cruz_azul">
+                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-teens-cruz-azul.png"
+                    alt="">
+            </div>
+
+            <div class="txt">
+                Entre los 9 y 12 años, <br> los niños:
+            </div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-teens-grupoedades-txt-1.png"
+                        class="txt_1">
+                </div>
+                <div class="col-md-6">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-teens-grupoedades-txt-3.png"
+                        class="txt_2">
+                </div>
+                <div class="col-md-12">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-teens-grupoedades-txt-2.png"
+                        class="txt_3">
+                </div>
+            </div>
+        </div>
+        <div class="bola_roja">
+            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-teens-bola-roja.png"
+                alt="">
+        </div>
+        <div class="arco_inferior">
+            <svg width="1408" height="192" viewBox="0 0 1408 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M682.5 99.5C1073.5 97.5 1324.5 32.5 1408 0V191.268H0V13C68 35.5 293.363 101.49 682.5 99.5Z"
+                    fill="#3CDF86" />
+            </svg>
+            <div class="txt">
+                ¡Esta es la mejor etapa para sumergir a tu hij@ en el aprendizaje del idioma!
+            </div>
+        </div>
+    </section> -->
+
+
+
+
+
+
+
+    <!-- Grupo de Edades FIN -->
+
+    <!-- Testimonio -->
+    <!--IMAGENES DE FONDO
+     https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_fondo_testimonios_desktop.png
+     https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_fondo_testimonios_mobil.png
+     -->
+
+    <div class="container-fluid seccion_testimonio testimonio_nuevo" id="seccionTestimonio">
+        <div class="testimonio_fondo">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="texto">
+                            <h2>Te presentamos <br>a Salvador,</h2>
+                            <p>actual alumno Berlitz, y a su mamá Úrsula, quien le da las herramientas
+                                necesarias para construir su futuro.<br>
+                                Escucha su testimonio. <span>¡Dale Play!</span></p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="yt-carousel" id="ytCarousel">
+                            <div class="yt-track">
+                                <div class="yt-slide d-none d-sm-block" data-video-id="dT27Mfk6HXQ">
+                                    <button class="yt-poster" type="button" aria-label="Play video">
+                                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_caratula_testimonios.png"
+                                            alt="Video 1" loading="lazy" />
+                                        <span class="yt-play"></span>
+                                    </button>
+                                </div>
+                                <div class="yt-slide d-block d-sm-none" data-video-id="hmUuQyOMxOE">
+                                    <button class="yt-poster" type="button" aria-label="Play video">
+                                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-caratula-mob.png"
+                                            alt="Video 1" loading="lazy" />
+                                        <span class="yt-play"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <!-- END INFO-2 -->
+
+    <!-- Testimonio Fin -->
 
 
+
+    <!-- COMO LOGRAMOS -->
+    <div class="seccion_como_logramos" id="seccionLogramos">
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>
+                        ¿Cómo logramos que nuestros alumnos aprendan mientras se divierten?
+                    </h2>
+                </div>
+                <div class="col-12">
+                    <div class="lista_items">
+                        <div class="row">
+                            <div class="col-12 col-md-4 px-0 px-md-3">
+                                <article>
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-item1.png"
+                                        alt="" class="img-fluid d-none d-md-block">
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_1_mobil.png"
+                                        alt="" class="img-fluid d-block d-md-none w-100">
+                                </article>
+                            </div>
+                            <div class="col-12 col-md-4 px-0 px-md-3">
+                                <article>
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20912-1.png"
+                                        alt="" class="img-fluid d-none d-md-block">
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20917-1.png"
+                                        alt="" class="img-fluid d-block d-md-none">
+                                </article>
+                            </div>
+                            <div class="col-12 col-md-4 px-0 px-md-3">
+                                <article>
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-item3.png"
+                                        alt="" class="img-fluid d-none d-md-block">
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_3_mobil.png"
+                                        alt="" class="img-fluid d-block d-md-none">
+
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <h2>Hablando desde la primera clase, su mundo se hace más grande.</h2>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+    <!-- COMO LOGRAMOS FIN -->
+
+    <!-- CURSO -->
+    <div class="seccion_curso curso_nuevo" id="seccionCurso">
+        <div class="curso_grid">
+            <div class="curso_marca">
+                <img class="curso_logo" alt="Kids & Teens, curso de inglés"
+                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20375.png">
+                <div class="curso_sello">
+                    <i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>
+                    <div>100% Online con <br>profesor en vivo</div>
+                </div>
+            </div>
+            <div class="curso_contenido">
+                <h2 class="curso_titulo">Un programa diseñado para ellos:</h2>
+                <div class="curso_tarjetas">
+                    <article class="curso_tarjeta">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20919-1.png"
+                            alt="">
+                        <p><b>Metodología inmersiva y participativa:</b> clases 100 % en inglés en las que los niños
+                            socializan con alumnos de su misma edad.</p>
+                    </article>
+                    <article class="curso_tarjeta">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20920-1.png"
+                            alt="">
+                        <p><b>Herramientas didácticas y lúdicas:</b> mejoran la comprensión y retención del contenido,
+                            asegurando un aprendizaje más robusto.</p>
+                    </article>
+                    <article class="curso_tarjeta">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20921-1.png"
+                            alt="">
+                        <p><b>Profesor en vivo con fluidez nativa:</b> que expone al niño desde el primer día a
+                            pronunciación, ritmo y entonación reales.</p>
+                    </article>
+                    <article class="curso_tarjeta">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20922-1.png"
+                            alt="">
+                        <p><b>Feedback personalizado</b> y motivador.</p>
+                    </article>
+                </div>
+                <div class="curso_cierre">
+                    <p class="curso_frase">Más que un curso de inglés, una <b>habilidad</b> que crece con ellos.</p>
+                    <a class="curso_boton" href="javascript:click_section('seccion_formulario')">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/cta.png"
+                            alt="Regístralo hoy">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CURSO FIN -->
+
+
+    <!-- METODO -->
+    <div class="seccion_metodo">
+        <div id="contenido_5" class="container c-container metodo" id="seccionMetodo">
+
+            <div class="row">
+                <div class="col-md-5 txt">
+
+                    <div class="row">
+                        <div class="col-sm-6 offset-sm-3 col-md-10 offset-md-2">
+                            <picture>
+
+                                <source
+                                    srcset="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_metodo.png"
+                                    type="image/png">
+                                <img class="img-fluid"
+                                    data-src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_metodo.png"
+                                    loading="lazy">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h3>
+                        El Método Berlitz®
+                    </h3>
+
+                    <div class="txt_desktop d-none d-sm-block">
+                        <p>para niños y adolescentes les permite aprender inglés o cualquier otro idioma de forma
+                            <strong>natural, activa y progresiva.</strong><br> Desde el primer día, los alumnos
+                            escuchan, comprenden y usan el idioma objetivo en situaciones reales, siempre acompañados
+                            por un instructor en vivo.
+
+                        <p>Cada clase sigue un ciclo claro y motivador, logrando avances visibles no solo en el idioma,
+                            sino también en la <strong>confianza para expresarse.</strong> Así, el inglés se transforma
+                            en una herramienta que usan con naturalidad y que los acompañará para toda la vida.</p>
+
+
+                    </div>
+
+                    <div class="txt_mobile d-block d-sm-none">
+                        <p>para niños y adolescentes les permite aprender inglés o cualquier otro idioma de forma
+                            <strong>natural, activa y progresiva.</strong><br> Desde el primer día, los alumnos
+                            escuchan, comprenden y usan el idioma objetivo en situaciones reales, siempre acompañados
+                            por un instructor en vivo.
+
+                        <p>Cada clase sigue un ciclo claro y motivador, logrando avances visibles no solo en el idioma,
+                            sino también en la <strong>confianza para expresarse.</strong> Así, el inglés se transforma
+                            en una herramienta que usan con naturalidad y que los acompañará para toda la vida.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- END METODO -->
+
+
+
+
+
+
+
+
+    <div id="header_page" class="container-fluid header">
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-12 call">
+
+                    <a id="btn-menu-xs-abrir" class="btn-menu d-block d-lg-none" role="button" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- SABIAS QUE -->
+    <!--IMAGENES DE FONDO
+ https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/SAB%C3%8DAS%20QU%C3%89%20(2).png
+ https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/SAB%C3%8DAS%20QU%C3%89%20(3).png
+ -->
+    <!-- <section class="seccion_sabias_que">
+
+        <div class="container">
+            <div class="row align-items-start">
+
+                <div class="col-12 col-md-4 sabias-que__intro">
+                    <div class="img-fluid img_junior">
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201354.png"
+                            alt="">
+                    </div>
+
+                  
+
+                    <div class="texto_img">
+                        <div class="cinta">
+                            <svg width="1213" height="651" viewBox="0 0 1213 651" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M101.43 -321.778C94.3022 -356.427 75.9395 -388.576 47.8586 -410.914C19.799 -433.254 -15.3276 -443.988 -50.346 -440.701C-85.3644 -437.415 -117.881 -420.333 -141.293 -393.162C-164.728 -365.989 -176.788 -330.985 -177.345 -295.615C-177.345 -295.615 -177.345 -295.615 -177.345 -295.615C-176.666 -259.713 -173.082 -228.548 -168.282 -197.842C-123.985 63.4612 15.4136 295.324 214.55 464.762C214.55 464.762 214.55 464.762 214.55 464.762C449.651 669.309 790.926 694.685 1051.02 589.987C1080.08 578.495 1108.89 565.395 1138.44 548.878C1168.92 530.764 1193.23 502.739 1205.01 468.775C1216.8 434.83 1215.24 398.037 1200.44 366.016C1185.65 333.995 1158.65 308.953 1125.16 295.926C1091.66 282.879 1054.56 283.224 1021.01 294.691C1021.01 294.691 1021.01 294.691 1021.01 294.691C1004.19 299.546 984.28 304.24 964.168 307.919C769.79 342.781 578.328 302.094 448.423 188.766C448.423 188.766 448.423 188.766 448.423 188.766C305.296 67.7644 186.605 -93.0789 119.287 -267.797C111.997 -287.032 105.626 -306.919 101.43 -321.778Z"
+                                    fill="#FE6F6F" />
+                            </svg>
+                        </div>
+                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_frase.png"
+                            alt="">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-8">
+
+                    <h2>
+                        Beneficios de aprender inglés desde temprana edad:
+                    </h2>
+
+                    
+                    <div class="lista_cards">
+                        <div class="row d-none d-md-flex ">
+
+                            <div class="col-md-4">
+                                <article class="sabias_que_card">
+                                    <div class="imagen"><img
+                                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-sabias-item-1.png"
+                                            alt=""></div>
+                                    <div class="caja">
+                                        <p>
+                                            <strong>Comprenden y responden en inglés </strong>
+                                            de forma natural, sin traducir y con seguridad
+                                        </p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-md-4">
+                                <article class="sabias_que_card">
+                                    <div class="imagen"><img
+                                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-sabias-item-2.png"
+                                            alt=""></div>
+                                    <div class="caja">
+                                        <p>
+                                            <strong>No sienten vergüenza de equivocarse, </strong>
+                                            el juego habilita la participación espontánea
+                                        </p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="col-md-4">
+                                <article class="sabias_que_card">
+                                    <div class="imagen">
+                                        <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-sabias-item-3.png"
+                                            alt="">
+                                    </div>
+                                    <div class="caja">
+                                        <p>
+                                            <strong>Asocian el inglés con una experiencia positiva, </strong>
+                                            familiar, natural, no con una obligación
+                                        </p>
+                                    </div>
+                                </article>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="d-md-none sabias-que-carousel">
+                        <div id="sabiasQueCarousel" class="carousel slide">
+
+                            <div class="carousel-inner">
+
+                                <div class="carousel-item active">
+                                    <div class="sabias-zoom">
+                                        <article class="sabias_que_card">
+                                            <div class="imagen"><img
+                                                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/sabias-que-1.png"
+                                                    alt=""></div>
+                                            <div class="caja">
+                                                <p>
+                                                    <strong>Comprenden y responden en inglés </strong>
+                                                    de forma natural, sin traducir y con seguridad
+                                                </p>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item">
+                                    <div class="sabias-zoom">
+                                        <article class="sabias_que_card">
+                                            <div class="imagen"><img
+                                                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/sabias-que-2.png"
+                                                    alt=""></div>
+                                            <div class="caja">
+                                                <p>
+                                                    <strong>No sienten vergüenza de equivocarse, </strong>
+                                                    el juego habilita la participación espontánea
+                                                </p>
+                                            </div>
+                                        </article>
+                                    </div>
+
+                                </div>
+
+                                <div class="carousel-item">
+                                    <div class="sabias-zoom">
+
+
+                                        <article class="sabias_que_card">
+                                            <div class="imagen"><img
+                                                    src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/sabias-que-3.png"
+                                                    alt=""></div>
+                                            <div class="caja">
+                                                <p>
+                                                    <strong>Asocian el inglés con una experiencia positiva, </strong>
+                                                    familiar, natural, no con una obligación
+                                                </p>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            
+                            <div class="carousel-indicators sabias-que-indicators">
+                                <button type="button" data-bs-target="#sabiasQueCarousel" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#sabiasQueCarousel" data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#sabiasQueCarousel" data-bs-slide-to="2"></button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="star">
+            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-sabias-stars.png"
+                alt="">
+        </div>
+        <div class="cara">
+            <img
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens_sabias_que_cara.png">
+        </div>
+    </section> -->
+    <!-- END SABIAS QUE -->
+
+
+  <!--   <div class="container-fluid p-0 m-0">
+        <div class="row g-0 m-0">
+            <div class="col-12 p-0 m-0">
+
+                <picture style="display:block;">
+                    <source srcset="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/GAME-2.png"
+                        media="(min-width: 768px)">
+                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/GAME-3.png"
+                        style="display:block;width:100%;margin:0;padding:0;">
+                </picture>
+
+            </div>
+        </div>
+    </div> -->
+
+
+
+
+    <!-- TyC -->
+    <div class="container-fluid tyc">
+        <div class="container c-container">
+            <div class="row">
+                <div class="col-md-10 offset-md-1">
+                    <div class="accordion" id="accordionExample1">
+
+                        <div class="accordion-item">
+                            <p class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo1" aria-expanded="false" aria-controls="collapseTwo">
+                                    Términos y condiciones
+                                </button>
+                            </p>
+                            <div id="collapseTwo1" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample1">
+                                <div class="accordion-body">
+                                    <!-- * Hasta 6 Cuotas Sin Intereses con VISA BBVA y Diners.<br><br>
+                                    Descuento sobre el precio de lista de cada programa. Aplican condiciones y
+                                    restricciones que serán informadas en el proceso de venta. No combinable con otros
+                                    descuentos. Válido hasta el 31/05/2024.
+                                    <br><br>
+                                    Powerpay es un medio de pago que permite pagar tus compras en las cuotas que elijas, con tu tarjeta de crédito a 3,6 y 12 meses. Podrás dividir tus compras en plazos de 3 y 6 cuotas sin intereses y sin comisiones (TEA 0.00% y TCEA 0.00%). Y en 12 cuotas tampoco cobramos intereses, pero sí una comisión Powerpay que varía en función a tu compra: desde S/6.66 hasta S/ 650.28 (TEA 0.00% y TCEA variable). Esta comisión la cobraremos de forma fraccionada en cada una de las cuotas en partes iguales. -->
+
+                                    <ul>
+
+                                        <li>Hasta 6 cuotas sin intereses con BBVA*. </li>
+                                        <li>Paga en cuotas sin tarjeta de crédito con Cuotéalo por BCP*.
+                                        </li>
+                                        <li>3-6 cuotas sin intereses con cualquier tarjeta de crédito a través de
+                                            PowerPay. Powerpay es un medio de pago que permite pagar tus compras en las
+                                            cuotas que elijas, con tu tarjeta de crédito a 3,6 y 12 meses. Podrás
+                                            dividir tus compras en plazos de 3 y 6 cuotas sin intereses y sin comisiones
+                                            (TEA 0.00% y TCEA 0.00%). Y en 12 cuotas tampoco cobramos intereses, pero sí
+                                            una comisión Powerpay que varía en función a tu compra: desde S/6.66 hasta
+                                            S/ 650.28 (TEA 0.00% y TCEA variable). Esta comisión la cobraremos de forma
+                                            fraccionada en cada una de las cuotas en partes iguales. Aprobación sujeta a
+                                            previa revisión de capacidad de endeudamiento.</li>
+                                        <li>*Modalidad presencial sujeta a disponibilidad</li>
+                                        <li>
+                                            Para poder acceder al beneficio de compras sin intereses con tarjeta de crédito, el mínimo de compra debe ser igual o superior a 1,000 soles.
+                                        </li>
+
+
+                                    </ul>
+                                    <p>*Aplican términos y condiciones que serán comunicados en el proceso de ventas.
+                                    </p>
+                                    <!-- <p>Válido hasta el: <span>31/05/2026</span></p> -->
+                                    <p>Válido hasta el: <span id="fecha-limite">--/--/----</span></p>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END TyC -->
+
+
+    <!--footer -->
     <div class="container-fluid footer2">
         <div class="container text-center">
             <p>Independently owned and operated</p>
@@ -324,143 +1632,574 @@
     </div>
 
     <div class="container-fluid footer">
-        <div class="container text-center">© 2026 Berlitz Corporation</div>
+        <div class="container text-center">
+            <p>© <span id="anio-actual">2026</span> Berlitz Corporation</p>
+        </div>
     </div>
     <!--end footer -->
 
 
-    <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"></h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div id="player_otg_1" style="aspect-ratio: 4 / 5; width: 100%;"></div>
-                </div>
-            </div>
+
+
+
+    <!-- wsp -->
+
+    <!-- <div class="c-wsp3 active" id="btn_form_whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </div> -->
+
+    <!-- wsp fin-->
+
+
+    <!-- FORM WS -->
+
+    <div class="c-form-whatsapp c-hs-form" id="form_whatsapp">
+        <div class="close">
+            <span id="btn_form_whatsapp_close">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </span>
         </div>
+        <h3 class="mb-3">Antes de empezar, <br>por favor déjanos tus datos:</h3>
+
+        <div id="hs_form_target_widget_16147083592778" data-hs-forms-root="true">
+            <form id="hsForm_48b929b1-8084-4036-add7-31636047d229_8899" method="POST" accept-charset="UTF-8"
+                enctype="multipart/form-data" novalidate=""
+                action="https://forms.hsforms.com/submissions/v3/public/submit/formsnext/multipart/9068661/48b929b1-8084-4036-add7-31636047d229"
+                class="hs-form-private hsForm_48b929b1-8084-4036-add7-31636047d229 hs-form-48b929b1-8084-4036-add7-31636047d229 hs-form-48b929b1-8084-4036-add7-31636047d229_b21b1efe-36a4-45ef-98d3-6897a0f98211 hs-form stacked hs-custom-form"
+                target="target_iframe_48b929b1-8084-4036-add7-31636047d229_8899"
+                data-instance-id="b21b1efe-36a4-45ef-98d3-6897a0f98211"
+                data-form-id="48b929b1-8084-4036-add7-31636047d229" data-portal-id="9068661"
+                data-test-id="hsForm_48b929b1-8084-4036-add7-31636047d229_8899" data-hs-cf-bound="true">
+                <div class="hs_firstname hs-firstname hs-fieldtype-text field hs-form-field"><label
+                        id="label-firstname-48b929b1-8084-4036-add7-31636047d229_8899" class=""
+                        for="firstname-48b929b1-8084-4036-add7-31636047d229_8899"><span>Nombre</span><span
+                            class="hs-form-required">*</span></label>
+                    <div class="input"><input id="firstname-48b929b1-8084-4036-add7-31636047d229_8899" name="firstname"
+                            required="" placeholder="Nombres completos" type="text" class="hs-input" inputmode="text"
+                            autocomplete="given-name" value=""></div>
+                </div>
+                <div class="hs_email hs-email hs-fieldtype-text field hs-form-field"><label
+                        id="label-email-48b929b1-8084-4036-add7-31636047d229_8899" class=""
+                        for="email-48b929b1-8084-4036-add7-31636047d229_8899"><span>Email</span><span
+                            class="hs-form-required">*</span></label>
+                    <div class="input"><input id="email-48b929b1-8084-4036-add7-31636047d229_8899" name="email"
+                            required="" placeholder="Email" type="email" class="hs-input" inputmode="email"
+                            autocomplete="email" value=""></div>
+                </div>
+                <div class="hs_phone hs-phone hs-fieldtype-phonenumber field hs-form-field"><label
+                        id="label-phone-48b929b1-8084-4036-add7-31636047d229_8899" class=""
+                        for="phone-48b929b1-8084-4036-add7-31636047d229_8899"><span>Número de teléfono</span><span
+                            class="hs-form-required">*</span></label>
+                    <div class="input">
+                        <div class="hs-input hs-fieldtype-intl-phone"><select
+                                id="phone_ext-48b929b1-8084-4036-add7-31636047d229_8899" required="" class="hs-input"
+                                name="">
+                                <option disabled="" value="">*</option>
+                                <option value="AF">Afghanistan (&#x202B;افغانستان&#x202C;&lrm;)</option>
+                                <option value="AL">Albania (Shqipëri)</option>
+                                <option value="DZ">Algeria (&#x202B;الجزائر&#x202C;&lrm;)</option>
+                                <option value="AS">American Samoa</option>
+                                <option value="AD">Andorra</option>
+                                <option value="AO">Angola</option>
+                                <option value="AI">Anguilla</option>
+                                <option value="AG">Antigua and Barbuda</option>
+                                <option value="AR">Argentina</option>
+                                <option value="AM">Armenia (Հայաստան)</option>
+                                <option value="AW">Aruba</option>
+                                <option value="AU">Australia</option>
+                                <option value="AT">Austria (Österreich)</option>
+                                <option value="AZ">Azerbaijan (Azərbaycan)</option>
+                                <option value="BS">Bahamas</option>
+                                <option value="BH">Bahrain (&#x202B;البحرين&#x202C;&lrm;)</option>
+                                <option value="BD">Bangladesh (বাংলাদেশ)</option>
+                                <option value="BB">Barbados</option>
+                                <option value="BY">Belarus (Беларусь)</option>
+                                <option value="BE">Belgium (België)</option>
+                                <option value="BZ">Belize</option>
+                                <option value="BJ">Benin (Bénin)</option>
+                                <option value="BM">Bermuda</option>
+                                <option value="BT">Bhutan (འབྲུག)</option>
+                                <option value="BO">Bolivia</option>
+                                <option value="BA">Bosnia and Herzegovina (Босна и Херцеговина)</option>
+                                <option value="BW">Botswana</option>
+                                <option value="BR">Brazil (Brasil)</option>
+                                <option value="IO">British Indian Ocean Territory</option>
+                                <option value="VG">British Virgin Islands</option>
+                                <option value="BN">Brunei</option>
+                                <option value="BG">Bulgaria (България)</option>
+                                <option value="BF">Burkina Faso</option>
+                                <option value="BI">Burundi (Uburundi)</option>
+                                <option value="KH">Cambodia (កម្ពុជា)</option>
+                                <option value="CM">Cameroon (Cameroun)</option>
+                                <option value="CA">Canada</option>
+                                <option value="CV">Cape Verde (Kabu Verdi)</option>
+                                <option value="BQ">Caribbean Netherlands</option>
+                                <option value="KY">Cayman Islands</option>
+                                <option value="CF">Central African Republic (République centrafricaine)</option>
+                                <option value="TD">Chad (Tchad)</option>
+                                <option value="CL">Chile</option>
+                                <option value="CN">China (中国)</option>
+                                <option value="CO">Colombia</option>
+                                <option value="KM">Comoros (&#x202B;جزر القمر&#x202C;&lrm;)</option>
+                                <option value="CD">Congo (DRC) (Jamhuri ya Kidemokrasia ya Kongo)</option>
+                                <option value="CG">Congo (Republic) (Congo-Brazzaville)</option>
+                                <option value="CK">Cook Islands</option>
+                                <option value="CR">Costa Rica</option>
+                                <option value="CI">Côte d’Ivoire</option>
+                                <option value="HR">Croatia (Hrvatska)</option>
+                                <option value="CU">Cuba</option>
+                                <option value="CW">Curaçao</option>
+                                <option value="CY">Cyprus (Κύπρος)</option>
+                                <option value="CZ">Czech Republic (Česká republika)</option>
+                                <option value="DK">Denmark (Danmark)</option>
+                                <option value="DJ">Djibouti</option>
+                                <option value="DM">Dominica</option>
+                                <option value="DO">Dominican Republic (República Dominicana)</option>
+                                <option value="EC">Ecuador</option>
+                                <option value="EG">Egypt (&#x202B;مصر&#x202C;&lrm;)</option>
+                                <option value="SV">El Salvador</option>
+                                <option value="GQ">Equatorial Guinea (Guinea Ecuatorial)</option>
+                                <option value="ER">Eritrea</option>
+                                <option value="EE">Estonia (Eesti)</option>
+                                <option value="ET">Ethiopia</option>
+                                <option value="FK">Falkland Islands (Islas Malvinas)</option>
+                                <option value="FO">Faroe Islands (Føroyar)</option>
+                                <option value="FJ">Fiji</option>
+                                <option value="FI">Finland (Suomi)</option>
+                                <option value="FR">France</option>
+                                <option value="GF">French Guiana (Guyane française)</option>
+                                <option value="PF">French Polynesia (Polynésie française)</option>
+                                <option value="GA">Gabon</option>
+                                <option value="GM">Gambia</option>
+                                <option value="GE">Georgia (საქართველო)</option>
+                                <option value="DE">Germany (Deutschland)</option>
+                                <option value="GH">Ghana (Gaana)</option>
+                                <option value="GI">Gibraltar</option>
+                                <option value="GR">Greece (Ελλάδα)</option>
+                                <option value="GL">Greenland (Kalaallit Nunaat)</option>
+                                <option value="GD">Grenada</option>
+                                <option value="GP">Guadeloupe</option>
+                                <option value="GU">Guam</option>
+                                <option value="GT">Guatemala</option>
+                                <option value="GN">Guinea (Guinée)</option>
+                                <option value="GW">Guinea-Bissau (Guiné Bissau)</option>
+                                <option value="GY">Guyana</option>
+                                <option value="HT">Haiti</option>
+                                <option value="HN">Honduras</option>
+                                <option value="HK">Hong Kong (香港)</option>
+                                <option value="HU">Hungary (Magyarország)</option>
+                                <option value="IS">Iceland (Ísland)</option>
+                                <option value="IN">India (भारत)</option>
+                                <option value="ID">Indonesia</option>
+                                <option value="IR">Iran (&#x202B;ایران&#x202C;&lrm;)</option>
+                                <option value="IQ">Iraq (&#x202B;العراق&#x202C;&lrm;)</option>
+                                <option value="IE">Ireland</option>
+                                <option value="IL">Israel (&#x202B;ישראל&#x202C;&lrm;)</option>
+                                <option value="IT">Italy (Italia)</option>
+                                <option value="JM">Jamaica</option>
+                                <option value="JP">Japan (日本)</option>
+                                <option value="JO">Jordan (&#x202B;الأردن&#x202C;&lrm;)</option>
+                                <option value="KZ">Kazakhstan (Казахстан)</option>
+                                <option value="KE">Kenya</option>
+                                <option value="KI">Kiribati</option>
+                                <option value="XK">Kosovo</option>
+                                <option value="KW">Kuwait (&#x202B;الكويت&#x202C;&lrm;)</option>
+                                <option value="KG">Kyrgyzstan (Кыргызстан)</option>
+                                <option value="LA">Laos (ລາວ)</option>
+                                <option value="LV">Latvia (Latvija)</option>
+                                <option value="LB">Lebanon (&#x202B;لبنان&#x202C;&lrm;)</option>
+                                <option value="LS">Lesotho</option>
+                                <option value="LR">Liberia</option>
+                                <option value="LY">Libya (&#x202B;ليبيا&#x202C;&lrm;)</option>
+                                <option value="LI">Liechtenstein</option>
+                                <option value="LT">Lithuania (Lietuva)</option>
+                                <option value="LU">Luxembourg</option>
+                                <option value="MO">Macau (澳門)</option>
+                                <option value="MK">Macedonia (FYROM) (Македонија)</option>
+                                <option value="MG">Madagascar (Madagasikara)</option>
+                                <option value="MW">Malawi</option>
+                                <option value="MY">Malaysia</option>
+                                <option value="MV">Maldives</option>
+                                <option value="ML">Mali</option>
+                                <option value="MT">Malta</option>
+                                <option value="MH">Marshall Islands</option>
+                                <option value="MQ">Martinique</option>
+                                <option value="MR">Mauritania (&#x202B;موريتانيا&#x202C;&lrm;)</option>
+                                <option value="MU">Mauritius (Moris)</option>
+                                <option value="MX">Mexico (México)</option>
+                                <option value="FM">Micronesia</option>
+                                <option value="MD">Moldova (Republica Moldova)</option>
+                                <option value="MC">Monaco</option>
+                                <option value="MN">Mongolia (Монгол)</option>
+                                <option value="ME">Montenegro (Crna Gora)</option>
+                                <option value="MS">Montserrat</option>
+                                <option value="MA">Morocco (&#x202B;المغرب&#x202C;&lrm;)</option>
+                                <option value="MZ">Mozambique (Moçambique)</option>
+                                <option value="MM">Myanmar (Burma) (မြန်မာ)</option>
+                                <option value="NA">Namibia (Namibië)</option>
+                                <option value="NR">Nauru</option>
+                                <option value="NP">Nepal (नेपाल)</option>
+                                <option value="NL">Netherlands (Nederland)</option>
+                                <option value="NC">New Caledonia (Nouvelle-Calédonie)</option>
+                                <option value="NZ">New Zealand</option>
+                                <option value="NI">Nicaragua</option>
+                                <option value="NE">Niger (Nijar)</option>
+                                <option value="NG">Nigeria</option>
+                                <option value="NU">Niue</option>
+                                <option value="NF">Norfolk Island</option>
+                                <option value="KP">North Korea (조선 민주주의 인민 공화국)</option>
+                                <option value="MP">Northern Mariana Islands</option>
+                                <option value="NO">Norway (Norge)</option>
+                                <option value="OM">Oman (&#x202B;عُمان&#x202C;&lrm;)</option>
+                                <option value="PK">Pakistan (&#x202B;پاکستان&#x202C;&lrm;)</option>
+                                <option value="PW">Palau</option>
+                                <option value="PS">Palestine (&#x202B;فلسطين&#x202C;&lrm;)</option>
+                                <option value="PA">Panama (Panamá)</option>
+                                <option value="PG">Papua New Guinea</option>
+                                <option value="PY">Paraguay</option>
+                                <option value="PE">Peru (Perú)</option>
+                                <option value="PH">Philippines</option>
+                                <option value="PL">Poland (Polska)</option>
+                                <option value="PT">Portugal</option>
+                                <option value="PR">Puerto Rico</option>
+                                <option value="QA">Qatar (&#x202B;قطر&#x202C;&lrm;)</option>
+                                <option value="RE">Réunion (La Réunion)</option>
+                                <option value="RO">Romania (România)</option>
+                                <option value="RU">Russia (Россия)</option>
+                                <option value="RW">Rwanda</option>
+                                <option value="BL">Saint Barthélemy (Saint-Barthélemy)</option>
+                                <option value="SH">Saint Helena</option>
+                                <option value="KN">Saint Kitts and Nevis</option>
+                                <option value="LC">Saint Lucia</option>
+                                <option value="MF">Saint Martin (Saint-Martin (partie française))</option>
+                                <option value="PM">Saint Pierre and Miquelon (Saint-Pierre-et-Miquelon)</option>
+                                <option value="VC">Saint Vincent and the Grenadines</option>
+                                <option value="WS">Samoa</option>
+                                <option value="SM">San Marino</option>
+                                <option value="ST">São Tomé and Príncipe (São Tomé e Príncipe)</option>
+                                <option value="SA">Saudi Arabia (&#x202B;المملكة العربية السعودية&#x202C;&lrm;)</option>
+                                <option value="SN">Senegal (Sénégal)</option>
+                                <option value="RS">Serbia (Србија)</option>
+                                <option value="SC">Seychelles</option>
+                                <option value="SL">Sierra Leone</option>
+                                <option value="SG">Singapore</option>
+                                <option value="SX">Sint Maarten</option>
+                                <option value="SK">Slovakia (Slovensko)</option>
+                                <option value="SI">Slovenia (Slovenija)</option>
+                                <option value="SB">Solomon Islands</option>
+                                <option value="SO">Somalia (Soomaaliya)</option>
+                                <option value="ZA">South Africa</option>
+                                <option value="KR">South Korea (대한민국)</option>
+                                <option value="SS">South Sudan (&#x202B;جنوب السودان&#x202C;&lrm;)</option>
+                                <option value="ES">Spain (España)</option>
+                                <option value="LK">Sri Lanka (ශ්&zwj;රී ලංකාව)</option>
+                                <option value="SD">Sudan (&#x202B;السودان&#x202C;&lrm;)</option>
+                                <option value="SR">Suriname</option>
+                                <option value="SZ">Swaziland</option>
+                                <option value="SE">Sweden (Sverige)</option>
+                                <option value="CH">Switzerland (Schweiz)</option>
+                                <option value="SY">Syria (&#x202B;سوريا&#x202C;&lrm;)</option>
+                                <option value="TW">Taiwan (台灣)</option>
+                                <option value="TJ">Tajikistan</option>
+                                <option value="TZ">Tanzania</option>
+                                <option value="TH">Thailand (ไทย)</option>
+                                <option value="TL">Timor-Leste</option>
+                                <option value="TG">Togo</option>
+                                <option value="TK">Tokelau</option>
+                                <option value="TO">Tonga</option>
+                                <option value="TT">Trinidad and Tobago</option>
+                                <option value="TN">Tunisia (&#x202B;تونس&#x202C;&lrm;)</option>
+                                <option value="TR">Turkey (Türkiye)</option>
+                                <option value="TM">Turkmenistan</option>
+                                <option value="TC">Turks and Caicos Islands</option>
+                                <option value="TV">Tuvalu</option>
+                                <option value="VI">U.S. Virgin Islands</option>
+                                <option value="UG">Uganda</option>
+                                <option value="UA">Ukraine (Україна)</option>
+                                <option value="AE">United Arab Emirates (&#x202B;الإمارات العربية المتحدة&#x202C;&lrm;)
+                                </option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="US">United States</option>
+                                <option value="UY">Uruguay</option>
+                                <option value="UZ">Uzbekistan (Oʻzbekiston)</option>
+                                <option value="VU">Vanuatu</option>
+                                <option value="VA">Vatican City (Città del Vaticano)</option>
+                                <option value="VE">Venezuela</option>
+                                <option value="VN">Vietnam (Việt Nam)</option>
+                                <option value="WF">Wallis and Futuna</option>
+                                <option value="YE">Yemen (&#x202B;اليمن&#x202C;&lrm;)</option>
+                                <option value="ZM">Zambia</option>
+                                <option value="ZW">Zimbabwe</option>
+                            </select><input id="phone-48b929b1-8084-4036-add7-31636047d229_8899" name="" required=""
+                                placeholder="" type="tel" class="hs-input" inputmode="tel" autocomplete="tel"
+                                value="+51 "><input name="phone" class="hs-input" type="hidden" value=""></div>
+                    </div>
+                </div>
+                <div class="hs_country hs-country hs-fieldtype-text field hs-form-field" style="display: none;"><label
+                        id="label-country-48b929b1-8084-4036-add7-31636047d229_8899" class=""
+                        for="country-48b929b1-8084-4036-add7-31636047d229_8899"><span>País/región</span></label>
+                    <div class="input"><input id="country-48b929b1-8084-4036-add7-31636047d229_8899" name="country"
+                            class="hs-input" type="hidden" value=""></div>
+                </div>
+                <div class="hs_berlitz___campana hs-berlitz___campana hs-fieldtype-checkbox field hs-form-field"
+                    style="display: none;"><label id="label-berlitz___campana-48b929b1-8084-4036-add7-31636047d229_8899"
+                        class="" for="berlitz___campana-48b929b1-8084-4036-add7-31636047d229_8899"><span>Berlitz -
+                            Campaña - Fuente</span></label>
+                    <div class="input"><input id="berlitz___campana-48b929b1-8084-4036-add7-31636047d229_8899"
+                            name="berlitz___campana" class="hs-input" type="hidden" value="[OntheGo - Graduate]"></div>
+                </div>
+                <div class="hs_pe_tyc_1 hs-pe_tyc_1 hs-fieldtype-booleancheckbox field hs-form-field">
+                    <div class="input">
+                        <ul class="inputs-list">
+                            <li class="hs-form-booleancheckbox"><label
+                                    for="pe_tyc_1-48b929b1-8084-4036-add7-31636047d229_8899"
+                                    class="hs-form-booleancheckbox-display"><input
+                                        id="pe_tyc_1-48b929b1-8084-4036-add7-31636047d229_8899" class="hs-input"
+                                        type="checkbox" name="pe_tyc_1" value="true"><span>Acepto las <a
+                                            href="https://www.berlitz.com/es-pe/politica-privacidad" target="_blank"
+                                            rel="noopener">políticas de privacidad</a>.<span
+                                            class="hs-form-required">*</span></span></label></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="hs_submit hs-submit">
+                    <div class="hs-field-desc" style="display: none;"></div>
+                    <div class="actions"><input type="submit" class="hs-button primary large" value="Iniciar Chat">
+                    </div>
+                </div><input name="hs_context" type="hidden"
+                    value="{&quot;embedAtTimestamp&quot;:&quot;1765548498061&quot;,&quot;formDefinitionUpdatedAt&quot;:&quot;1765548497422&quot;,&quot;lang&quot;:&quot;esMX&quot;,&quot;embedType&quot;:&quot;REGULAR&quot;,&quot;disableCookieSubmission&quot;:&quot;true&quot;,&quot;clonedFromForm&quot;:&quot;d29842e5-9d4f-4296-96fc-a5fbbc184779&quot;,&quot;definitionS3WriteDate&quot;:&quot;1765548498061&quot;,&quot;userAgent&quot;:&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36&quot;,&quot;pageTitle&quot;:&quot;Inglés B1 Online para Jóvenes Universitarios | Berlitz OTGG&quot;,&quot;pageUrl&quot;:&quot;https://onthegograduate.com.pe/&quot;,&quot;isHubSpotCmsGeneratedPage&quot;:false,&quot;hutk&quot;:&quot;e188d73770b583dc597d140e1dc12e07&quot;,&quot;__hsfp&quot;:1804082026,&quot;__hssc&quot;:&quot;242922589.1.1767075697174&quot;,&quot;__hstc&quot;:&quot;242922589.e188d73770b583dc597d140e1dc12e07.1764614545844.1767073125060.1767075697174.11&quot;,&quot;formTarget&quot;:&quot;#hs_form_target_widget_16147083592778&quot;,&quot;formInstanceId&quot;:&quot;8899&quot;,&quot;contentType&quot;:&quot;landing-page&quot;,&quot;pageName&quot;:&quot;Berlitz Perú - OnTheGo&quot;,&quot;pageId&quot;:&quot;113138659853&quot;,&quot;rumScriptExecuteTime&quot;:310.2999999523163,&quot;rumTotalRequestTime&quot;:434,&quot;rumTotalRenderTime&quot;:444.10000002384186,&quot;rumServiceResponseTime&quot;:123.80000007152557,&quot;rumFormRenderTime&quot;:10.100000023841858,&quot;connectionType&quot;:&quot;4g&quot;,&quot;firstContentfulPaint&quot;:0,&quot;largestContentfulPaint&quot;:0,&quot;locale&quot;:&quot;es-mx&quot;,&quot;timestamp&quot;:1767075697210,&quot;originalEmbedContext&quot;:{&quot;portalId&quot;:&quot;9068661&quot;,&quot;formId&quot;:&quot;48b929b1-8084-4036-add7-31636047d229&quot;,&quot;region&quot;:&quot;na1&quot;,&quot;target&quot;:&quot;#hs_form_target_widget_16147083592778&quot;,&quot;isBuilder&quot;:false,&quot;isTestPage&quot;:false,&quot;isPreview&quot;:false,&quot;formInstanceId&quot;:&quot;8899&quot;,&quot;formsBaseUrl&quot;:&quot;/_hcms/forms&quot;,&quot;css&quot;:&quot;&quot;,&quot;isMobileResponsive&quot;:true,&quot;pageName&quot;:&quot;Berlitz Perú - OnTheGo&quot;,&quot;pageId&quot;:&quot;113138659853&quot;,&quot;contentType&quot;:&quot;landing-page&quot;,&quot;formData&quot;:{&quot;cssClass&quot;:&quot;hs-form stacked hs-custom-form&quot;},&quot;isCMSModuleEmbed&quot;:true},&quot;correlationId&quot;:&quot;b21b1efe-36a4-45ef-98d3-6897a0f98211&quot;,&quot;renderedFieldsIds&quot;:[&quot;firstname&quot;,&quot;email&quot;,&quot;phone&quot;,&quot;country&quot;,&quot;berlitz___campana&quot;,&quot;pe_tyc_1&quot;],&quot;captchaStatus&quot;:&quot;NOT_APPLICABLE&quot;,&quot;emailResubscribeStatus&quot;:&quot;NOT_APPLICABLE&quot;,&quot;isInsideCrossOriginFrame&quot;:false,&quot;source&quot;:&quot;forms-embed-1.10266&quot;,&quot;sourceName&quot;:&quot;forms-embed&quot;,&quot;sourceVersion&quot;:&quot;1.10266&quot;,&quot;sourceVersionMajor&quot;:&quot;1&quot;,&quot;sourceVersionMinor&quot;:&quot;10266&quot;,&quot;allPageIds&quot;:{&quot;embedContextPageId&quot;:&quot;113138659853&quot;},&quot;_debug_embedLogLines&quot;:[{&quot;clientTimestamp&quot;:1767075695630,&quot;level&quot;:&quot;INFO&quot;,&quot;message&quot;:&quot;Retrieved customer callbacks used on embed context: [\&quot;onFormReady\&quot;,\&quot;onFormSubmit\&quot;,\&quot;onFormSubmitted\&quot;]&quot;},{&quot;clientTimestamp&quot;:1767075695630,&quot;level&quot;:&quot;INFO&quot;,&quot;message&quot;:&quot;Retrieved pageContext values which may be overriden by the embed context: {\&quot;pageTitle\&quot;:\&quot;Inglés B1 Online para Jóvenes Universitarios | Berlitz OTGG\&quot;,\&quot;pageUrl\&quot;:\&quot;https://onthegograduate.com.pe/\&quot;,\&quot;userAgent\&quot;:\&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36\&quot;,\&quot;isHubSpotCmsGeneratedPage\&quot;:false}&quot;},{&quot;clientTimestamp&quot;:1767075695634,&quot;level&quot;:&quot;INFO&quot;,&quot;message&quot;:&quot;Retrieved countryCode property from normalized embed definition response: \&quot;US\&quot;&quot;},{&quot;clientTimestamp&quot;:1767075697194,&quot;level&quot;:&quot;INFO&quot;,&quot;message&quot;:&quot;Retrieved analytics values from API response which may be overriden by the embed context: {\&quot;hutk\&quot;:\&quot;e188d73770b583dc597d140e1dc12e07\&quot;}&quot;}]}"><iframe
+                    name="target_iframe_48b929b1-8084-4036-add7-31636047d229_8899" data-gtm-yt-inspected-10="true"
+                    data-gtm-yt-inspected-15="true" style="display: none;"></iframe>
+            </form>
+        </div>
+
+
+
+        <script data-hubspot-rendered="true">
+            var options = {
+                portalId: "9068661",
+                formId: "bb697cb1-35ff-4ae9-b05a-4a196426ec63",
+                formInstanceId: "8899",
+                pageId: "113138659853",
+                region: "na1",
+                pageName: "Berlitz Perú - Kids & Teens",
+                css: "",
+                target: "#hs_form_target_widget_16147083592778",
+                contentType: "landing-page",
+                formsBaseUrl: "/_hcms/forms/",
+                formData: {
+                    cssClass: "hs-form stacked hs-custom-form",
+                },
+                onFormReady: function ($form) {
+                    $(".hs-fieldtype-intl-phone select").val("PE");
+                    $(".hs-fieldtype-intl-phone select").trigger("change");
+                },
+                onFormSubmit: function ($form) {
+                    console.log(
+                        "✅ ¡Gracias por registrarte! Tu información se está enviando..."
+                    );
+                    const btnClose = document.getElementById("btn_form_whatsapp_close");
+                    if (btnClose) {
+                        btnClose.click();
+                    } else {
+                        console.warn(
+                            "⚠️ No se encontró el botón #btn_form_whatsapp_close"
+                        );
+                    }
+
+                    // --- 1️⃣ Evento a Meta Pixel ---
+                    if (typeof fbq !== "undefined") {
+                        fbq("track", "Lead", {
+                            content_name: "Formulario Kids & Teens - Whatsapp",
+                            status: "submitted",
+                        });
+                        console.log("📊 Evento 'Lead' enviado a Meta Pixel");
+                    } else {
+                        console.warn("⚠️ Meta Pixel no está disponible");
+                    }
+
+
+
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: "form_submit_wsp",
+                        categoria: "formulario_wsp",
+                        accion: "enviar",
+                        etiqueta: "contacto",
+                    });
+                },
+                onFormSubmitted: function ($form) {
+                    setTimeout(function () {
+                        window.open(
+                            "https://api.whatsapp.com/send?phone=51933768683&text=%C2%A1Hola%21%20%F0%9F%91%8B%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20ingl%C3%A9s%20para%20ni%C3%B1os%20de%207%20a%2012%20a%C3%B1os.%20%C2%A1Gracias%21",
+                            "_blank"
+                        );
+                    }, 300);
+                    return false;
+                },
+            };
+
+            hbspt.forms.create(options);
+        </script>
+
+
     </div>
 
-    <a href="javascript:click_section('t_header')" class="c-subir"><i class="fa fa-angle-up"></i></a>
+    <!-- FORM WS FIN  -->
+
+
+
+    <!-- wsp -->
+    <div id="btn_nosotros" class="c-wsp2 btn_contacto d-none">
+        <i class="fa-regular fa-message-captions"></i>
+    </div>
+
+    <!-- <a href="https://api.whatsapp.com/send?phone=51936636289&text=Estoy%20interesado%20en%20el%20proyecto%20de%20Brasil"
+        target="_blank" class="c-wsp pulse">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a> -->
+
+
+
+
+
+
+
+
+    <a href="javascript:click_section('t_header')" class="c-subir active"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- <div class="c-wsp pulse" data-bs-toggle="modal" data-bs-target="#mdl_wsp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </div> -->
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
-        crossorigin="anonymous"></script>
+        integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous">
+        </script>
 
-    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery.min.js" type="text/javascript" charset="utf-8"></script>
+    <!-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> -->
 
-    <script src="assets/slick/slick.js"></script>
+    <!-- Slick-->
+    <!-- <script src="js/jquery.min.js" type="text/javascript" charset="utf-8"></script> -->
+    <script src="assets/slick/slick.js" type="text/javascript" charset="utf-8"></script>
 
+
+    <script src="assets/js/propper.min.js"></script>
+    <!-- <script src="assets/js/bootstrap.min.js"></script> -->
     <!--to view items on reach-->
-    <script src="assets/js/jquery.appear.min.js"></script>
+    <script src="assets/js/jquery.appear.min.js">
+    </script>
     <!--Owl Slider-->
-    <script src="assets/js/owl.carousel.min.js"></script>
+    <script src="assets/js/owl.carousel.min.js">
+    </script>
+    <!--number counters-->
+    <!-- <script src="assets/js/jquery-countTo.min.js"></script> -->
     <!--Parallax Background-->
-    <script src="assets/js/parallaxie.min.js"></script>
+    <script src="assets/js/parallaxie.min.js">
+    </script>
     <!--Cubefolio Gallery-->
-    <script src="assets/js/jquery.cubeportfolio.min.js"></script>
+    <script src="assets/js/jquery.cubeportfolio.min.js">
+    </script>
     <!--Fancybox js-->
-    <script src="assets/js/jquery.fancybox.min.js"></script>
+    <script src="assets/js/jquery.fancybox.min.js">
+    </script>
     <!--tooltip js-->
-    <script src="assets/js/tooltipster.min.js"></script>
+    <script src="assets/js/tooltipster.min.js">
+    </script>
+    <!--wow js-->
+    <!-- <script src="assets/js/wow.min.js"></script> -->
 
     <!--Revolution SLider-->
-    <script src="assets/js/revolution/jquery.themepunch.tools.min.js"></script>
-    <script src="assets/js/revolution/jquery.themepunch.revolution.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.actions.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.carousel.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.kenburn.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.layeranimation.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.navigation.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.parallax.min.js"></script>
-    <script src="assets/js/revolution/extensions/revolution.extension.slideanims.min.js"></script>
-
+    <script src="assets/js/revolution/jquery.themepunch.tools.min.js">
+    </script>
+    <script src="assets/js/revolution/jquery.themepunch.revolution.min.js">
+    </script>
+    <!-- SLIDER REVOLUTION 5.0 EXTENSIONS -->
+    <script src="assets/js/revolution/extensions/revolution.extension.actions.min.js">
+    </script>
+    <script src="assets/js/revolution/extensions/revolution.extension.carousel.min.js">
+    </script>
+    <script src="assets/js/revolution/extensions/revolution.extension.kenburn.min.js">
+    </script>
+    <script src="assets/js/revolution/extensions/revolution.extension.layeranimation.min.js">
+    </script>
+    <!-- <script src="js/revolution/extensions/revolution.extension.migration.min.js"></script> -->
+    <script src="assets/js/revolution/extensions/revolution.extension.navigation.min.js">
+    </script>
+    <script src="assets/js/revolution/extensions/revolution.extension.parallax.min.js">
+    </script>
+    <script src="assets/js/revolution/extensions/revolution.extension.slideanims.min.js">
+    </script>
+    <!-- <script src="js/revolution/extensions/revolution.extension.video.min.js"></script> -->
     <!--custom functions and script-->
     <script src="assets/js/functions.js"></script>
-    <script src="assets/js/cmln.js"></script>
+    <script src="assets/js/cmln.js?v=202601"></script>
 
-    <script src="assets/js/cmln_2.js"></script>
+    <script src="assets/js/carrousel.js"></script>
+
+
 
     <script>
-        // 2. This code loads the IFrame Player API code asynchronously.
-        var tag = document.createElement("script");
-
-        tag.src = "https://www.youtube.com/iframe_api";
-        var firstScriptTag = document.getElementsByTagName("script")[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        // 3. This function creates an <iframe> (and YouTube player)
-        //    after the API code downloads.
-        var player1;
-
-        function onYouTubeIframeAPIReady() {
-            // Primer video
-            player1 = new YT.Player("player_otg_1", {
-                width: "100%",
-                height: "100%",
-                videoId: "qMwiHNQUbp8",
-                events: {
-                    onStateChange: onPlayerStateChange1,
-                },
-            });
-
+        //<![CDATA[
+        // YouTube iFrames
+        var i, c, y, v, s, n;
+        v = document.getElementsByClassName("youtube");
+        if (v.length > 0) {
+            s = document.createElement("style");
+            s.type = "text/css";
+            s.innerHTML =
+                '.youtube{background-color:#000;max-width:100%;overflow:hidden;position:relative;cursor:hand;cursor:pointer}.youtube .ythumb{bottom:0;display:block;left:0;margin:auto;padding:0;max-width:100%;position:absolute;right:0;top:0;width:100%;height:auto}.youtube .play{filter:alpha(opacity=80);opacity:.8;left:50%;margin-left:-38px;margin-top:-38px;position:absolute;top:50%;width:77px;height:77px;background:url(//lh6.googleusercontent.com/-KM0uGaLlhKc/UznnNWfT-wI/AAAAAAAAKS0/Nnz3WwdoLxk/s77/play.png) no-repeat}';
+            document.body.appendChild(s)
         }
-
-        // 4. Remove the playVideo() call in onPlayerReady
-        // These functions are no longer needed
-
-        // 5. The API calls this function when the player's state changes.
-        //    The function indicates that when playing a video (state=1),
-        //    the player should play for six seconds and then stop.
-        var done1 = false;
-
-        function onPlayerStateChange1(event) {
-            if (event.data == YT.PlayerState.PLAYING && !done1) {
-                done1 = true;
+        for (n = 0; n < v.length; n++) {
+            y = v[n];
+            i = document.createElement("img");
+            i.setAttribute("src", "http://i.ytimg.com/vi/" + y.id + "/hqdefault.jpg");
+            i.setAttribute("class", "ythumb");
+            c = document.createElement("div");
+            c.setAttribute("class", "play");
+            y.appendChild(i);
+            y.appendChild(c);
+            y.onclick = function () {
+                var a = document.createElement("iframe");
+                a.setAttribute("src", "https://www.youtube.com/embed/" + this.id +
+                    "?autoplay=1&autohide=1&border=0&wmode=opaque&enablejsapi=1");
+                a.style.width = this.style.width;
+                a.style.height = this.style.height;
+                a.style.margin = this.style.margin;
+                a.style.border = this.style.border;
+                a.style.display = this.style.display;
+                this.parentNode.replaceChild(a, this)
             }
-        }
-
-        function stopVideo1() {
-            player1.stopVideo();
-        }
-
-        // Detectar apertura y cierre de los modales
-        $("#exampleModal").on("shown.bs.modal", function () {
-            player1.playVideo(); // Reproduce el primer video cuando se abre el primer modal
-        });
-
-        $("#exampleModal").on("hidden.bs.modal", function () {
-            stopVideo1(); // Detiene el primer video cuando se cierra el primer modal
-        });
-
+        };
+        //]]>
     </script>
 
 
 
-    <script src="assets/js/luxon.min.js"></script>
+
+
+
+
+
+    <script src="assets/js/cmln_2.js"></script>
+
+
+    <!--  <script src="assets/js/luxon.min.js"></script>
     <script>
-        const fechaEvento = luxon.DateTime.fromISO('2026-06-30T23:59:59', {
+        const fechaEvento = luxon.DateTime.fromISO('2025-03-21T23:59:59', {
             zone: 'America/Lima'
         });
 
         function actualizarContador() {
-            const diasEl = document.getElementById('dias');
-            const horasEl = document.getElementById('horas');
-            const minutosEl = document.getElementById('minutos');
-            const segundosEl = document.getElementById('segundos');
-
-            if (!diasEl || !horasEl || !minutosEl || !segundosEl) {
-                return;
-            }
-
+            // Obtener la zona horaria local del navegador del usuario
             const zonaHorariaLocal = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+            // Obtener la fecha y hora actual en la zona horaria local del navegador del usuario
             const ahora = luxon.DateTime.local().setZone(zonaHorariaLocal);
+
             const diferencia = fechaEvento.diff(ahora);
 
             if (diferencia.as('milliseconds') > 0) {
@@ -471,57 +2210,42 @@
                     seconds
                 } = diferencia.shiftTo('days', 'hours', 'minutes', 'seconds').toObject();
 
-                diasEl.innerHTML = `${String(days).padStart(2, '0')}`;
-                horasEl.innerHTML = `${String(hours).padStart(2, '0')}`;
-                minutosEl.innerHTML = `${String(minutes).padStart(2, '0')}`;
-                segundosEl.innerHTML = `${String(Math.floor(seconds)).padStart(2, '0')}`;
+                document.getElementById('dias').innerHTML = `${String(days).padStart(2, '0')}`;
+                document.getElementById('horas').innerHTML = `${String(hours).padStart(2, '0')}`;
+                document.getElementById('minutos').innerHTML = `${String(minutes).padStart(2, '0')}`;
+                document.getElementById('segundos').innerHTML = `${String(Math.floor(seconds)).padStart(2, '0')}`;
             } else {
-                diasEl.innerHTML = '00';
-                horasEl.innerHTML = '00';
-                minutosEl.innerHTML = '00';
-                segundosEl.innerHTML = '00';
+                document.getElementById('dias').innerHTML = '00';
+                document.getElementById('horas').innerHTML = '00';
+                document.getElementById('minutos').innerHTML = '00';
+                document.getElementById('segundos').innerHTML = '00';
             }
         }
 
-        if (document.getElementById('dias')) {
-            setInterval(actualizarContador, 1000);
-        }
-    </script>
+        setInterval(actualizarContador, 1000);
+    </script>-->
 
 
     <script>
-        $(document).ready(function () {
-            var $container = $(".bloques-xs");
-            var $head = $container.find(".c-head");
-            var $footer = $container.find(".c-fotter");
-            var $placeholder = $('<div class="c-placeholder"></div>').insertAfter($head);
-            var headHeight = $head.outerHeight();
-            var isFixed = false;
+        //FECHAS VIGENCIA EN TYC y AÑO
+        (function () {
+            const ahora = new Date();
 
-            $(window).on("scroll", function () {
-                var scrollTop = $(window).scrollTop() + 75;
-                var containerTop = $container.offset().top;
-                var footerTop = $footer.offset().top;
+            // 1. Automatizar Año para Copyright
+            const elAnio = document.getElementById('anio-actual');
+            if (elAnio) elAnio.textContent = ahora.getFullYear();
 
-                if (scrollTop >= containerTop && scrollTop + headHeight < footerTop) {
-                    if (!isFixed) {
-                        isFixed = true;
-                        $head.addClass("fixed");
-                        $placeholder.height(headHeight);
-                    }
-                } else {
-                    if (isFixed) {
-                        isFixed = false;
-                        $head.removeClass("fixed");
-                        $placeholder.height(0);
-                    }
-                }
-            });
-        });
+            // 2. Automatizar Fecha Límite (Fin de mes)
+            const elLimite = document.getElementById('fecha-limite');
+            if (elLimite) {
+                const ultimoDia = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0);
+                const dia = String(ultimoDia.getDate()).padStart(2, '0');
+                const mes = String(ultimoDia.getMonth() + 1).padStart(2, '0');
+                const anioFormateado = ultimoDia.getFullYear();
+                elLimite.textContent = `${dia}/${mes}/${anioFormateado}`;
+            }
+        })();
     </script>
-
-
-
 
 </body>
 
