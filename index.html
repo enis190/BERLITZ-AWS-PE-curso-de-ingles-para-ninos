@@ -57,26 +57,10 @@
             }
         }
 
-        @media (max-width: 768px) {
-            body .banner_principal .persona img.personas_mob {
-                margin-top: 0;
-            }
-        }
-
-        /* Tablet: banner completo, con altura proporcional a la imagen (2816x1440) */
-        @media (min-width: 768px) and (max-width: 1279.98px) {
-            body .banner_principal .fondo {
-                padding-top: 51.14%;
-            }
-
-            body .banner_principal .persona img.personas_mob {
-                display: none;
-            }
-        }
-
         /* Sección nube (debajo del formulario).
            En desktop todo escala junto: la nube mide 80em de ancho */
         .seccion_nube {
+            container-type: inline-size;
             background-color: #E2C0FF;
             overflow: hidden;
         }
@@ -86,6 +70,7 @@
             width: 80em;
             margin: 0 auto;
             font-size: min(13.8px, .978vw);
+            font-size: min(13.8px, .978cqw);
             color: #001392;
         }
 
@@ -213,6 +198,7 @@
             .seccion_nube .nube {
                 width: 100em;
                 font-size: min(1vw, 5.4px);
+                font-size: min(1cqw, 5.4px);
             }
 
             .seccion_nube .linea {
@@ -320,6 +306,7 @@
 
         /* Sección testimonio: Te presentamos a Salvador */
         .testimonio_nuevo.seccion_testimonio {
+            container-type: inline-size;
             background: #E2C0FF;
             padding: 24px 0 0;
         }
@@ -337,6 +324,7 @@
 
         .testimonio_nuevo.seccion_testimonio .container h2 {
             font-size: clamp(30px, 3.9vw, 55px);
+            font-size: clamp(30px, 3.9cqw, 55px);
             line-height: .98;
             margin: 0 0 8px;
         }
@@ -344,6 +332,7 @@
         .testimonio_nuevo.seccion_testimonio .container p {
             font-family: 'IBMPlexSans-Regular';
             font-size: clamp(16px, 1.28vw, 18px);
+            font-size: clamp(16px, 1.28cqw, 18px);
             line-height: 1.35;
             max-width: 420px;
             margin: 0;
@@ -413,6 +402,7 @@
 
         /* Sección curso: Un programa diseñado para ellos */
         .curso_nuevo.seccion_curso {
+            container-type: inline-size;
             background: #004FEF;
             color: #fff;
             padding: 56px 0;
@@ -532,7 +522,8 @@
             width: 100%;
         }
 
-        @media (max-width: 1279.98px) {
+        /* Segun el ancho de la seccion, no de la pantalla (el formulario ocupa un lado) */
+        @container (max-width: 1279.98px) {
             .curso_nuevo .curso_grid {
                 column-gap: 5%;
             }
@@ -565,7 +556,7 @@
             }
         }
 
-        @media (max-width: 991.98px) {
+        @container (max-width: 991.98px) {
             .curso_nuevo .curso_grid {
                 display: block;
             }
@@ -611,7 +602,614 @@
                 width: 270px;
             }
         }
+
+        /* Formulario lateral: columna fija a la derecha en desktop.
+           Mismo patrón que las landings kids, grupales y privados */
+        @media (min-width: 1200px) {
+            :root {
+                --form-lateral-w: 400px;
+            }
+
+            html body {
+                padding-right: var(--form-lateral-w);
+            }
+
+            body .seccion_formulario {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: var(--form-lateral-w);
+                height: 100vh;
+                padding: 20px 25px;
+                display: flex;
+                overflow-y: auto;
+                background-size: cover;
+                background-position: center;
+            }
+
+            body .seccion_formulario > .container-fluid {
+                margin: auto;
+            }
+
+            body .seccion_formulario .container-fluid,
+            body .seccion_formulario .container-lg {
+                padding-left: 0;
+                padding-right: 0;
+                max-width: none;
+            }
+
+            body .seccion_formulario .row {
+                margin: 0;
+            }
+
+            body .seccion_formulario .row > .col-md-5 {
+                display: none !important;
+            }
+
+            body .seccion_formulario .contenedor_caja_form {
+                width: 100%;
+                max-width: 100%;
+                flex: 0 0 100%;
+                padding: 0;
+            }
+
+            body .seccion_formulario .caja {
+                width: 100%;
+                padding: 28px 25px;
+                border-radius: 36px;
+            }
+
+            body .seccion_formulario .caja .txt {
+                display: block !important;
+            }
+
+            body .seccion_formulario .caja .txt::before,
+            body .seccion_formulario .caja .txt .completa_2 {
+                display: none;
+            }
+
+            body .seccion_formulario .caja .txt p.completa {
+                margin-bottom: 8px;
+                font-family: 'IBMPlexSans-Regular';
+                font-size: 1.35rem;
+                line-height: 1.25;
+            }
+
+            body .seccion_formulario .caja .txt .tarjeta img {
+                width: 200px;
+                margin-left: -15px;
+            }
+
+            body .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
+                width: 100% !important;
+                float: none !important;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field .input {
+                margin-right: 0 !important;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field .input input,
+            body .seccion_formulario .c-hs-form .hs-form-field .input select,
+            body .seccion_formulario .c-hs-form .hs-form-field .input textarea {
+                padding: 8px 15px;
+                border: 1px solid #D0D5DD;
+            }
+
+            body .seccion_formulario .c-hs-form .hs_pe_tyc_1,
+            body .seccion_formulario .c-hs-form .hs_pe_tyc_2 {
+                width: 100%;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-submit {
+                width: 100%;
+                margin-left: 0;
+                padding-top: 15px;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-submit .hs-button {
+                position: relative;
+                margin-top: 0;
+            }
+
+            /* El resto de la página se acomoda al ancho que queda */
+            body .seccion_menu_desktop.menu_estatico {
+                width: auto;
+                right: var(--form-lateral-w);
+            }
+
+            body .c-subir {
+                right: calc(var(--form-lateral-w) + 25px);
+            }
+        }
+
+        @media (min-width: 1600px) {
+            :root {
+                --form-lateral-w: 470px;
+            }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1399.98px) {
+            body .seccion_menu_desktop ul {
+                gap: 8px;
+            }
+
+            body .seccion_menu_desktop ul li {
+                margin-right: 0;
+                white-space: nowrap;
+            }
+        }
+
+        /* Laptops con poca altura: formulario compacto para que se vea el botón */
+        @media (min-width: 1200px) and (max-height: 820px) {
+            body .seccion_formulario {
+                padding: 10px 25px;
+            }
+
+            body .seccion_formulario .caja {
+                padding: 16px 22px;
+                border-radius: 28px;
+            }
+
+            body .seccion_formulario .caja .txt p.completa {
+                margin-bottom: 0;
+                font-size: 1.1rem;
+            }
+
+            body .seccion_formulario .caja .txt .tarjeta img {
+                width: 150px;
+                margin-left: -11px;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field {
+                margin-bottom: 4px;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field label {
+                margin-bottom: 3px;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field .input input,
+            body .seccion_formulario .c-hs-form .hs-form-field .input select {
+                padding: 4px 12px;
+            }
+
+            body .seccion_formulario .c-hs-form ul.inputs-list {
+                margin-bottom: 4px;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-submit {
+                padding-top: 4px;
+            }
+        }
+
+        /* Banner principal maquetado.
+           Medidas en cqw (1cqw = 1% del ancho del banner): escala igual en
+           cualquier ancho, también con el formulario lateral */
+        .banner_ninos {
+            container-type: inline-size;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .banner_ninos__lienzo {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2816 / 1440;
+            overflow: hidden;
+            color: #001392;
+            background: #CC92FF url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/HEAD%20(8)-2.png") center / cover no-repeat;
+        }
+
+        .banner_ninos p,
+        .banner_ninos h1 {
+            margin: 0;
+            color: inherit;
+        }
+
+        .banner_ninos b {
+            font-family: 'IBMPlexSans-Bold';
+            font-weight: normal;
+        }
+
+        .banner_ninos i {
+            font-family: 'IBMPlexSans-BoldItalic';
+            font-style: normal;
+        }
+
+        .banner_ninos__rosa,
+        .banner_ninos__verde,
+        .banner_ninos__boton {
+            display: none;
+        }
+
+        .banner_ninos__enlace {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+        }
+
+        .banner_ninos__berlitz,
+        .banner_ninos__kyt,
+        .banner_ninos__slogan,
+        .banner_ninos__nino,
+        .banner_ninos__texto,
+        .banner_ninos__metodo,
+        .banner_ninos__global,
+        .banner_ninos__edad,
+        .banner_ninos__boton {
+            position: absolute;
+            height: auto;
+        }
+
+        .banner_ninos__berlitz {
+            left: 11%;
+            top: 7.1%;
+            width: 10.76%;
+        }
+
+        .banner_ninos__kyt {
+            left: 77.1%;
+            top: 6.1%;
+            width: 14%;
+        }
+
+        .banner_ninos__slogan {
+            left: 11.5%;
+            top: 18%;
+            width: 30.1%;
+            line-height: 0;
+            z-index: 2;
+        }
+
+        .banner_ninos__slogan img {
+            width: 100%;
+            height: auto;
+        }
+
+        .banner_ninos__nino {
+            left: 30.05%;
+            bottom: 0;
+            width: 54.4%;
+            z-index: 1;
+        }
+
+        .banner_ninos__texto {
+            left: 21.7%;
+            top: 49%;
+            font-family: 'IBMPlexSans-MediumItalic';
+            font-size: 2.3cqw;
+            line-height: 2.7cqw;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .banner_ninos .banner_ninos__ingles {
+            display: inline-block;
+            margin-left: .15em;
+            padding: .28em .35em .36em;
+            border-radius: .25em .25em 0 .25em;
+            background-color: #7812D3;
+            color: #fff;
+            font-family: 'IBMPlexSans-BoldItalic';
+            font-size: 1em;
+            line-height: .75;
+            box-shadow: 0 0 0 .2em rgba(235, 210, 255, .9);
+        }
+
+        .banner_ninos .banner_ninos__conel {
+            display: inline-block;
+            margin-left: 1.9em;
+            font-family: inherit;
+            font-size: 1em;
+        }
+
+        .banner_ninos__metodo,
+        .banner_ninos__global {
+            font-family: 'IBMPlexSans-Bold';
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .banner_ninos__metodo span,
+        .banner_ninos__global span {
+            display: block;
+            border-radius: 2em;
+            font-family: inherit;
+        }
+
+        .banner_ninos__metodo {
+            left: 19.1%;
+            top: 71%;
+            font-size: 2.75cqw;
+            line-height: 3.6cqw;
+        }
+
+        .banner_ninos__metodo span {
+            padding: 0 .52em;
+            background-color: #fff;
+            transform: rotate(-3.5deg);
+        }
+
+        .banner_ninos__global {
+            left: 23.6%;
+            top: 78.7%;
+            font-size: 2.6cqw;
+            line-height: 3.15cqw;
+        }
+
+        .banner_ninos__global span {
+            padding: 0 .48em;
+            background-color: #FF76A0;
+            color: #fff;
+        }
+
+        .banner_ninos__edad {
+            left: 72.5%;
+            top: 40.85%;
+            width: 18.05%;
+            height: 22.25%;
+            z-index: 2;
+        }
+
+        .banner_ninos__edad span {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #1FA7FD;
+            font-family: 'IBMPlexSans-BoldItalic';
+            font-size: 2.25cqw;
+            line-height: 2.1cqw;
+        }
+
+        .banner_ninos__edad b {
+            font-size: 5.45cqw;
+            line-height: 4.5cqw;
+        }
+
+        .banner_ninos__edad small {
+            font-size: .5em;
+            line-height: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .banner_ninos__lienzo {
+                aspect-ratio: 880 / 1522;
+                background: #C27BFF radial-gradient(95% 75% at 25% 12%, #E7CBFF 0%, #E5C7FF 40%, #CC92FF 78%, #C27BFF 100%);
+            }
+
+            .banner_ninos__rosa,
+            .banner_ninos__verde {
+                position: absolute;
+                display: block;
+            }
+
+            .banner_ninos__rosa {
+                left: 50%;
+                top: 64.2%;
+                width: 21%;
+                height: 11.9%;
+                border-radius: 2.5cqw;
+                background-color: #FF76A0;
+            }
+
+            .banner_ninos__rosa::before {
+                content: '';
+                position: absolute;
+                left: 65%;
+                top: 0;
+                width: 3.6cqw;
+                height: 3.6cqw;
+                border-radius: .6cqw;
+                background-color: inherit;
+                transform: translate(-50%, -45%) rotate(45deg);
+            }
+
+            .banner_ninos__verde {
+                left: 0;
+                top: 81.7%;
+                width: 145.5%;
+                height: 54%;
+                border-radius: 50%;
+                background-color: #03DFC3;
+            }
+
+            /* Arriba a la izquierda va el botón del menú */
+            .banner_ninos__berlitz {
+                display: none;
+            }
+
+            .banner_ninos__kyt {
+                left: 70.1%;
+                top: 1.5%;
+                width: 26.25%;
+            }
+
+            .banner_ninos__slogan {
+                left: 7.84%;
+                top: 14.9%;
+                width: 64.8%;
+            }
+
+            .banner_ninos__nino {
+                left: .3%;
+                width: 102.4%;
+            }
+
+            .banner_ninos__texto {
+                left: 34.5%;
+                top: 32.4%;
+                font-size: 4.6cqw;
+                line-height: 5.35cqw;
+            }
+
+            .banner_ninos__metodo {
+                left: 29.5%;
+                top: 45.4%;
+                font-size: 5.45cqw;
+                line-height: 7cqw;
+            }
+
+            .banner_ninos__global {
+                left: 38.4%;
+                top: 50%;
+                font-size: 5.1cqw;
+                line-height: 6.1cqw;
+            }
+
+            .banner_ninos__edad {
+                left: 6.1%;
+                top: 76.3%;
+                width: 24.2%;
+                height: 8.8%;
+            }
+
+            .banner_ninos__edad span {
+                font-size: 3.1cqw;
+                line-height: 2.9cqw;
+            }
+
+            .banner_ninos__edad b {
+                font-size: 7.1cqw;
+                line-height: 5.9cqw;
+            }
+
+            /* El botón es una sola imagen (500x87): se usa en dos partes para
+               que la flecha se mueva aparte */
+            .banner_ninos__boton {
+                display: block;
+                left: 14.4%;
+                top: 89.5%;
+                width: 75.5%;
+                aspect-ratio: 500 / 87;
+                z-index: 6;
+            }
+
+            .banner_ninos__boton span {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20655.png");
+                background-repeat: no-repeat;
+            }
+
+            .banner_ninos__boton_txt {
+                left: 0;
+                width: 81.4%;
+                background-size: 122.85% 100%;
+                background-position: left center;
+            }
+
+            .banner_ninos__boton_flecha {
+                right: 0;
+                width: 17.8%;
+                background-size: 561.8% 100%;
+                background-position: right center;
+            }
+        }
+
+        /* Movimiento continuo del banner, después de la entrada */
+        @keyframes bn_flotar {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-5%) rotate(1.5deg); }
+        }
+
+        @keyframes bn_latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes bn_flecha {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(9%); }
+        }
+
+        /* "inglés": solo pulsa el borde transparente, la etiqueta queda quieta */
+        @keyframes bn_pulso {
+            0%, 100% {
+                box-shadow: 0 0 0 .2em rgba(235, 210, 255, .9);
+            }
+            50% {
+                box-shadow: 0 0 0 .38em rgba(235, 210, 255, .5);
+            }
+        }
+
+        .banner_ninos .banner_ninos__ingles {
+            position: relative;
+            z-index: -1;
+            animation: bn_pulso 1.8s ease-in-out 2s infinite;
+        }
+
+        .banner_ninos__edad span {
+            animation: bn_flotar 3.6s ease-in-out 2s infinite;
+        }
+
+        .banner_ninos__boton.is_visible {
+            animation: bn_latido 2.5s ease-in-out 2.2s infinite;
+        }
+
+        .banner_ninos__boton_flecha {
+            animation: bn_flecha 1.2s ease-in-out 2.2s infinite;
+        }
+
+        /* Animaciones de entrada: mismas clases que kids, grupales y privados.
+           assets/js/animacion.js agrega .is_visible.
+           Usan translate/scale (no transform) para no pisar las inclinaciones.
+           Solo ocultan si hay JavaScript (.con_reveal) */
+        .con_reveal .reveal {
+            opacity: 0;
+            transition: opacity .6s ease, translate .6s ease, scale .6s cubic-bezier(.2, .9, .2, 1.2);
+        }
+
+        .con_reveal [class*="reveal_up_"] { translate: 0 -120px; }
+        .con_reveal [class*="reveal_down_"] { translate: 0 120px; }
+        .con_reveal [class*="reveal_left_"] { translate: -120px 0; }
+        .con_reveal [class*="reveal_right_"] { translate: 120px 0; }
+        .con_reveal [class*="reveal_scale_"] { scale: .1; }
+
+        .con_reveal .reveal_up_2,
+        .con_reveal .reveal_down_2,
+        .con_reveal .reveal_left_2,
+        .con_reveal .reveal_right_2 { transition-delay: .3s; }
+        .con_reveal .reveal_scale_2 { transition-delay: .5s; }
+        .con_reveal .reveal_down_3 { transition-delay: .6s; }
+        .con_reveal .reveal_left_4 { transition-delay: .9s; }
+        .con_reveal .reveal_scale_3 { transition-delay: 1s; }
+        .con_reveal .reveal_left_5 { transition-delay: 1.2s; }
+        .con_reveal .reveal_scale_4 { transition-delay: 1.3s; }
+        .con_reveal .reveal_left_6 { transition-delay: 1.5s; }
+
+        .con_reveal .reveal.is_visible {
+            opacity: 1;
+            translate: 0 0;
+            scale: 1;
+        }
+
+        /* La entrada lateral no debe crear scroll horizontal */
+        .seccion_testimonio,
+        .seccion_como_logramos,
+        .seccion_curso,
+        .seccion_metodo {
+            overflow-x: clip;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .con_reveal .reveal {
+                opacity: 1;
+                translate: none;
+                scale: none;
+                transition: none;
+            }
+
+            .banner_ninos * {
+                animation: none !important;
+            }
+        }
     </style>
+    <script>document.documentElement.classList.add('con_reveal');</script>
 
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/revolution/navigation.min.css">
@@ -752,97 +1350,57 @@
 
 
 
-    <!-- Banner Principal -->
-    <div class="banner_principal">
+    <!-- Banner Principal maquetado (un solo HTML para desktop y mobile) -->
+    <section class="banner_ninos">
+        <div class="banner_ninos__lienzo">
+            <!-- Enlace que cubre todo el banner -->
+            <a class="banner_ninos__enlace"
+                aria-label="Ir al formulario"></a>
 
-        <div class="fondo"
-            style="background-image: url('https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-desk-7-13.png'); background-size: cover; position: relative;">
+            <span class="banner_ninos__rosa"></span>
+            <span class="banner_ninos__verde"></span>
 
-            <!-- Enlace al formulario (desktop) -->
-            <a href="javascript:click_section('seccion_formulario')" class="d-none d-md-block"
-                aria-label="Ir al formulario"
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5;"></a>
+            <img class="banner_ninos__berlitz reveal reveal_on_load reveal_up_1"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-berlitz%20(1).png"
+                alt="Berlitz">
 
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-3 order-md-last">
-                        <!-- <div class="descuento">
-                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
-                                alt="">
-                        </div>  -->
-                        <div class="persona">
-                            <!-- <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/boy-7%201.png"
-                                class="personas_dsk" style="width:400px;"> -->
-                            <a href="#form_principal">
-                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-mob-7-13.png"
-                                    class="personas_mob" alt=""></a>
-                        </div>
-                    </div>
-                    <!-- <div class="col-md-3 order-md-last">
-                         <div class="descuento">
-                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
-                                alt="">
-                        </div>  
-                        <div class="lanzamiento d-none d-md-block">
-                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201200.png"
-                                class="" style="max-width:250px;">
+            <img class="banner_ninos__kyt reveal reveal_on_load reveal_up_2"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-k&amp;t.png"
+                alt="Kids &amp; Teens, curso de inglés 100% online">
 
-                        </div>
-                    </div> -->
-                    <!-- <div class="col-md-6 order-md-1">
-                         <div class="tienes_el_talento">
-                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-principal-tienes-talento.png" alt="">
-                     </div>
-                        <div class="left_side left_side_static d-none d-md-block">
-                            <div class="subtitulo">
-                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201196.png"
-                                    class="imagen_express"><br>
-                                 <span>
-                                    <div class="flecha"><img
-                                            src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/flecha-amarilla.png"
-                                            alt=""></div>
-                                </span> 
-                            </div>
+            <h1 class="banner_ninos__slogan reveal reveal_on_load reveal_left_2">
+                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201875.png"
+                    alt="Small talk. Big world.">
+            </h1>
 
-                            <div class="img_clases_de_ingles d-none d-md-block">
-                                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201189.png"
-                                    alt="">
-                            </div>
-                            <div class="cta img-fluid">
-                                <a href="javascript:click_section('seccion_formulario')">
-                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/btn-kids-pe.png"
-                                        alt="">
-                                </a>
-                            </div>
-                        </div>
+            <img class="banner_ninos__nino reveal reveal_on_load reveal_down_1"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Joven-cantante-con-micr%C3%B3fono-y-fondo-lila%201.png"
+                alt="Niño cantando con un micrófono">
 
-                    </div> -->
-                    <div class="order-md-last d-none d-md-block">
-                        <!-- <div class="descuento">
-                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/DSCTO%20(1)-1.png"
-                                alt="">
-                        </div> -->
-                        <!-- <div class="envivo">
-                            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/profesor_en_vivo.png"
-                                class="">
+            <p class="banner_ninos__texto reveal reveal_on_load reveal_left_4">
+                Tu hijo <br>aprende <span class="banner_ninos__ingles">inglés</span> <br>
+                <b>hablándolo</b> <br><span class="banner_ninos__conel">con el</span>
+            </p>
 
-                        </div> -->
-                    </div>
+            <p class="banner_ninos__metodo reveal reveal_on_load reveal_left_5">
+                <span><i>#método</i>Berlitz</span>
+            </p>
+            <p class="banner_ninos__global reveal reveal_on_load reveal_left_6">
+                <span><i>#Global</i>Kids</span>
+            </p>
 
+            <p class="banner_ninos__edad reveal reveal_on_load reveal_scale_3">
+                <span><b>7<small>-</small>13</b>años</span>
+            </p>
 
-                </div>
-
-
-
-            </div>
+            <!-- Botón: solo en mobile -->
+            <a class="banner_ninos__boton reveal reveal_on_load reveal_scale_4"
+                href="javascript:click_section('seccion_formulario')" aria-label="¡Activa su inglés ahora!">
+                <span class="banner_ninos__boton_txt"></span>
+                <span class="banner_ninos__boton_flecha"></span>
+            </a>
         </div>
-        <!-- <div class="barra_inferior_banner" style="background-color: #0052F0;">
-            Curso de inglés para niños de 9 a 12 años
-        </div> -->
-
-    </div>
-
-
+    </section>
     <!-- Banner Principal Fin -->
 
 
@@ -898,7 +1456,7 @@
             <div class="container-lg">
                 <div class="row">
                     <div class="col-md-5 d-none d-sm-block">
-                        <article class="">
+                        <article class="reveal reveal_left_1">
                             <p class="completa">
                                 Regístrate <br> <span> y aprovecha hasta 6 cuotas sin
                                     intereses</span>
@@ -919,7 +1477,7 @@
                     <div class="col-md-7 contenedor_caja_form">
 
 
-                        <div class="caja">
+                        <div class="caja reveal reveal_down_2">
                             <div class="txt d-block d-sm-none">
                                 <p class="completa">
                                     Regístrate <span>y aprovecha hasta 6 cuotas sin
@@ -927,7 +1485,7 @@
                                 </p>
 
                                 <div class="tarjeta">
-                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-grupales-tarjetas.png"
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/BBVA-BCP.png"
                                         alt="">
                                 </div>
 
@@ -1041,26 +1599,26 @@
     <section class="seccion_nube">
         <div class="nube">
             <div class="nube_fondo">
-                <p class="nube_intro">
+                <p class="nube_intro reveal reveal_down_1">
                     <span class="linea"><i>En</i> Berlitz, <i>tu hijo</i> construye su <br class="d-md-none">base en inglés</span>
                     <span class="linea">desde lo cotidiano, <br class="d-md-none"><i>tal como</i> conversa en casa.</span>
                 </p>
                 <p class="nube_titulo">
-                    <span class="linea">A través <span class="resaltado">de <br class="d-md-none"><span class="resaltado_mob">juegos,</span></span></span>
-                    <span class="linea">dinámicas y <br class="d-md-none">charlas reales,</span>
-                    <span class="linea">siempre en <br class="d-md-none">inglés,</span>
-                    <span class="linea inclinada">gana seguridad <br class="d-md-none">mientras</span>
-                    <span class="linea divierte"><i>se</i> divierte.</span>
+                    <span class="linea reveal reveal_left_1">A través <span class="resaltado">de <br class="d-md-none"><span class="resaltado_mob">juegos,</span></span></span>
+                    <span class="linea reveal reveal_left_1">dinámicas y <br class="d-md-none">charlas reales,</span>
+                    <span class="linea reveal reveal_right_1">siempre en <br class="d-md-none">inglés,</span>
+                    <span class="linea inclinada reveal reveal_left_2">gana seguridad <br class="d-md-none">mientras</span>
+                    <span class="linea divierte reveal reveal_right_2"><i>se</i> divierte.</span>
                 </p>
-                <img class="nube_celular" alt=""
+                <img class="nube_celular reveal reveal_scale_2" alt=""
                     src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-celu.png">
-                <img class="nube_microfono" alt=""
+                <img class="nube_microfono reveal reveal_scale_2" alt=""
                     src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-microf.png">
                 <svg class="nube_punta" viewBox="0 0 80 40" aria-hidden="true">
                     <path d="M0 0H80V3L50 35Q40 44 30 35L0 7Z" fill="#03DFC3" />
                 </svg>
             </div>
-            <p class="nube_cierre">
+            <p class="nube_cierre reveal reveal_left_1">
                 <span class="linea">Así lo que empieza en una <br class="d-md-none"><b>clase online</b> lo conduce hacia <br class="d-md-none">un</span>
                 <span class="linea"><b>mundo más grande.</b></span>
             </p>
@@ -1141,7 +1699,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="texto">
+                        <div class="texto reveal reveal_left_1">
                             <h2>Te presentamos <br>a Salvador,</h2>
                             <p>actual alumno Berlitz, y a su mamá Úrsula, quien le da las herramientas
                                 necesarias para construir su futuro.<br>
@@ -1149,7 +1707,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="yt-carousel" id="ytCarousel">
+                        <div class="yt-carousel reveal reveal_right_1" id="ytCarousel">
                             <div class="yt-track">
                                 <div class="yt-slide d-none d-sm-block" data-video-id="dT27Mfk6HXQ">
                                     <button class="yt-poster" type="button" aria-label="Play video">
@@ -1183,7 +1741,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h2>
+                    <h2 class="reveal reveal_down_1">
                         ¿Cómo logramos que nuestros alumnos aprendan mientras se divierten?
                     </h2>
                 </div>
@@ -1191,7 +1749,7 @@
                     <div class="lista_items">
                         <div class="row">
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_1">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-item1.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_1_mobil.png"
@@ -1199,7 +1757,7 @@
                                 </article>
                             </div>
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_2">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20912-1.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20917-1.png"
@@ -1207,7 +1765,7 @@
                                 </article>
                             </div>
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_3">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-item3.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_3_mobil.png"
@@ -1220,7 +1778,7 @@
                 </div>
 
                 <div class="col-12">
-                    <h2>Hablando desde la primera clase, su mundo se hace más grande.</h2>
+                    <h2 class="reveal reveal_down_1">Hablando desde la primera clase, su mundo se hace más grande.</h2>
                 </div>
             </div>
         </div>
@@ -1233,43 +1791,43 @@
     <div class="seccion_curso curso_nuevo" id="seccionCurso">
         <div class="curso_grid">
             <div class="curso_marca">
-                <img class="curso_logo" alt="Kids & Teens, curso de inglés"
+                <img class="curso_logo reveal reveal_scale_1" alt="Kids & Teens, curso de inglés"
                     src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20375.png">
-                <div class="curso_sello">
+                <div class="curso_sello reveal reveal_down_2">
                     <i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i>
                     <div>100% Online con <br>profesor en vivo</div>
                 </div>
             </div>
             <div class="curso_contenido">
-                <h2 class="curso_titulo">Un programa diseñado para ellos:</h2>
+                <h2 class="curso_titulo reveal reveal_down_1">Un programa diseñado para ellos:</h2>
                 <div class="curso_tarjetas">
-                    <article class="curso_tarjeta">
+                    <article class="curso_tarjeta reveal reveal_left_1">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20919-1.png"
                             alt="">
                         <p><b>Metodología inmersiva y participativa:</b> clases 100 % en inglés en las que los niños
                             socializan con alumnos de su misma edad.</p>
                     </article>
-                    <article class="curso_tarjeta">
+                    <article class="curso_tarjeta reveal reveal_right_1">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20920-1.png"
                             alt="">
                         <p><b>Herramientas didácticas y lúdicas:</b> mejoran la comprensión y retención del contenido,
                             asegurando un aprendizaje más robusto.</p>
                     </article>
-                    <article class="curso_tarjeta">
+                    <article class="curso_tarjeta reveal reveal_left_2">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20921-1.png"
                             alt="">
                         <p><b>Profesor en vivo con fluidez nativa:</b> que expone al niño desde el primer día a
                             pronunciación, ritmo y entonación reales.</p>
                     </article>
-                    <article class="curso_tarjeta">
+                    <article class="curso_tarjeta reveal reveal_right_2">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20922-1.png"
                             alt="">
                         <p><b>Feedback personalizado</b> y motivador.</p>
                     </article>
                 </div>
                 <div class="curso_cierre">
-                    <p class="curso_frase">Más que un curso de inglés, una <b>habilidad</b> que crece con ellos.</p>
-                    <a class="curso_boton" href="javascript:click_section('seccion_formulario')">
+                    <p class="curso_frase reveal reveal_left_1">Más que un curso de inglés, una <b>habilidad</b> que crece con ellos.</p>
+                    <a class="curso_boton reveal reveal_scale_2" href="javascript:click_section('seccion_formulario')">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/cta.png"
                             alt="Regístralo hoy">
                     </a>
@@ -1288,7 +1846,7 @@
                 <div class="col-md-5 txt">
 
                     <div class="row">
-                        <div class="col-sm-6 offset-sm-3 col-md-10 offset-md-2">
+                        <div class="col-sm-6 offset-sm-3 col-md-10 offset-md-2 reveal reveal_left_1">
                             <picture>
 
                                 <source
@@ -1301,7 +1859,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-7">
+                <div class="col-md-7 reveal reveal_right_1">
                     <h3>
                         El Método Berlitz®
                     </h3>
@@ -1566,7 +2124,7 @@
         <div class="container c-container">
             <div class="row">
                 <div class="col-md-10 offset-md-1">
-                    <div class="accordion" id="accordionExample1">
+                    <div class="accordion reveal reveal_down_1" id="accordionExample1">
 
                         <div class="accordion-item">
                             <p class="accordion-header">
@@ -2135,7 +2693,8 @@
     <!-- <script src="js/revolution/extensions/revolution.extension.video.min.js"></script> -->
     <!--custom functions and script-->
     <script src="assets/js/functions.js"></script>
-    <script src="assets/js/cmln.js?v=202601"></script>
+    <script src="assets/js/cmln.js?v=202612"></script>
+    <script src="assets/js/animacion.js?v=202612"></script>
 
     <script src="assets/js/carrousel.js"></script>
 
