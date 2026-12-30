@@ -193,8 +193,16 @@
             padding: .95em 1.2em 1.4em 0;
         }
 
-        @media (max-width: 767.98px) {
-            /* 1em = 1% del ancho de pantalla, con tope en 540px */
+        .seccion_nube .solo_mob {
+            display: none;
+        }
+
+        @container main (max-width: 640px) {
+            .seccion_nube .solo_mob {
+                display: inline;
+            }
+
+            /* 1em = 1% del ancho de la sección, con tope en 540px */
             .seccion_nube .nube {
                 width: 100em;
                 font-size: min(1vw, 5.4px);
@@ -375,7 +383,13 @@
             }
         }
 
-        @media (max-width: 767.98px) {
+        @container main (max-width: 767.98px) {
+            .testimonio_nuevo .row > .col-md-6 {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
+            }
+
             .testimonio_nuevo .testimonio_fondo {
                 border-radius: 36px 36px 0 0;
                 padding: 36px 0 40px;
@@ -386,7 +400,7 @@
             }
 
             .testimonio_nuevo.seccion_testimonio .container h2 {
-                font-size: clamp(32px, 10vw, 46px);
+                font-size: clamp(32px, 10cqw, 46px);
                 text-align: center;
             }
 
@@ -575,7 +589,7 @@
             }
         }
 
-        @media (max-width: 767.98px) {
+        @container main (max-width: 767.98px) {
             .curso_nuevo.seccion_curso {
                 padding: 40px 0;
             }
@@ -595,7 +609,7 @@
             }
 
             .curso_nuevo .curso_frase b {
-                font-size: clamp(60px, 19vw, 92px);
+                font-size: clamp(60px, 19cqw, 92px);
             }
 
             .curso_nuevo .curso_boton {
@@ -603,39 +617,63 @@
             }
         }
 
-        /* Formulario lateral: columna fija a la derecha en desktop.
-           Mismo patrón que las landings kids, grupales y privados */
-        @media (min-width: 1200px) {
+        /* Formulario lateral (tablet y escritorio), igual que en la landing kids:
+           columna blanca a la derecha que empieza debajo del menú, acompaña el scroll
+           y termina antes de Términos y condiciones. En mobile (menos de 768px) queda
+           debajo del banner. Las secciones se adaptan al ancho de .layout_form__main */
+        .layout_form__main {
+            container: main / inline-size;
+        }
+
+        @media (min-width: 768px) {
             :root {
-                --form-lateral-w: 400px;
+                --form-lateral-w: 300px;
+                --menu-fijo-h: 0px;
             }
 
-            html body {
-                padding-right: var(--form-lateral-w);
+            .layout_form {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) var(--form-lateral-w);
+                background-color: #ffffff;
+            }
+
+            .layout_form__main {
+                grid-column: 1;
+                grid-row: 1;
+                min-width: 0;
             }
 
             body .seccion_formulario {
-                position: fixed;
-                top: 0;
-                right: 0;
-                width: var(--form-lateral-w);
-                height: 100vh;
-                padding: 20px 25px;
+                grid-column: 2;
+                grid-row: 1;
+                align-self: start;
+                position: sticky;
+                top: var(--menu-fijo-h);
                 display: flex;
+                flex-direction: column;
+                width: 100%;
+                height: calc(100vh - var(--menu-fijo-h));
+                padding: clamp(12px, 3vh, 40px) 20px;
                 overflow-y: auto;
-                background-size: cover;
-                background-position: center;
+                scrollbar-width: none;
+                background: #ffffff none !important;
             }
 
-            body .seccion_formulario > .container-fluid {
-                margin: auto;
+            body .seccion_formulario::-webkit-scrollbar {
+                display: none;
             }
 
             body .seccion_formulario .container-fluid,
             body .seccion_formulario .container-lg {
+                width: 100%;
+                max-width: none;
                 padding-left: 0;
                 padding-right: 0;
-                max-width: none;
+            }
+
+            body .seccion_formulario > .container-fluid {
+                margin-top: auto;
+                margin-bottom: auto;
             }
 
             body .seccion_formulario .row {
@@ -648,19 +686,19 @@
 
             body .seccion_formulario .contenedor_caja_form {
                 width: 100%;
-                max-width: 100%;
-                flex: 0 0 100%;
                 padding: 0;
             }
 
             body .seccion_formulario .caja {
                 width: 100%;
-                padding: 28px 25px;
-                border-radius: 36px;
+                padding: 0;
+                border-radius: 0;
+                background-color: transparent;
             }
 
             body .seccion_formulario .caja .txt {
                 display: block !important;
+                max-width: none;
             }
 
             body .seccion_formulario .caja .txt::before,
@@ -668,16 +706,21 @@
                 display: none;
             }
 
-            body .seccion_formulario .caja .txt p.completa {
-                margin-bottom: 8px;
+            body .seccion_formulario .caja .txt p.completa:not(.completa_2) {
+                margin-bottom: clamp(4px, 1.2vh, 18px);
                 font-family: 'IBMPlexSans-Regular';
-                font-size: 1.35rem;
-                line-height: 1.25;
+                font-size: clamp(1.05rem, 2.5vh, 1.5rem);
+                line-height: 1.2;
+            }
+
+            body .seccion_formulario .caja .txt .tarjeta {
+                margin-bottom: clamp(8px, 1.8vh, 22px);
+                border-bottom: 1px solid rgba(0, 40, 122, .15);
             }
 
             body .seccion_formulario .caja .txt .tarjeta img {
-                width: 200px;
-                margin-left: -15px;
+                width: clamp(130px, 19vh, 190px);
+                margin-left: -12px;
             }
 
             body .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
@@ -685,15 +728,49 @@
                 float: none !important;
             }
 
+            body .seccion_formulario .c-hs-form .hs-form-field {
+                margin-bottom: clamp(5px, 1.4vh, 20px);
+            }
+
             body .seccion_formulario .c-hs-form .hs-form-field .input {
                 margin-right: 0 !important;
             }
 
-            body .seccion_formulario .c-hs-form .hs-form-field .input input,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-intl-phone.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-select.hs-form-field > label {
+                display: block;
+                margin: 0 0 4px;
+                font-family: 'IBMPlexSans-SemiBold';
+                font-size: 14px;
+                line-height: 1.2;
+                color: #00287A;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]),
             body .seccion_formulario .c-hs-form .hs-form-field .input select,
             body .seccion_formulario .c-hs-form .hs-form-field .input textarea {
-                padding: 8px 15px;
-                border: 1px solid #D0D5DD;
+                padding: clamp(4px, 1vh, 12px) 12px;
+                border: 1px solid rgba(0, 40, 122, .2);
+                border-radius: 4px;
+                background-color: #ffffff;
+                font-size: clamp(14px, 1.8vh, 17px);
+                line-height: 1.25;
+                color: #00287A;
+                transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+            }
+
+            body .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]):focus,
+            body .seccion_formulario .c-hs-form .hs-form-field .input select:focus,
+            body .seccion_formulario .c-hs-form .hs-form-field .input textarea:focus {
+                border-color: #004FEF;
+                box-shadow: 0 0 0 3px rgba(0, 79, 239, .12);
+                outline: 0;
+            }
+
+            body .seccion_formulario .c-hs-form ul.inputs-list {
+                margin-bottom: clamp(2px, 1vh, 12px);
             }
 
             body .seccion_formulario .c-hs-form .hs_pe_tyc_1,
@@ -704,22 +781,68 @@
             body .seccion_formulario .c-hs-form .hs-submit {
                 width: 100%;
                 margin-left: 0;
-                padding-top: 15px;
+                padding-top: clamp(2px, 1vh, 14px);
             }
 
             body .seccion_formulario .c-hs-form .hs-submit .hs-button {
                 position: relative;
                 margin-top: 0;
-            }
-
-            /* El resto de la página se acomoda al ancho que queda */
-            body .seccion_menu_desktop.menu_estatico {
-                width: auto;
-                right: var(--form-lateral-w);
+                padding-top: clamp(8px, 1.4vh, 15px);
+                padding-bottom: clamp(8px, 1.4vh, 15px);
+                border-radius: 50px;
+                font-size: 16px;
+                box-shadow: none;
             }
 
             body .c-subir {
                 right: calc(var(--form-lateral-w) + 25px);
+            }
+
+            /* Debajo del formulario ya no hay columna: vuelve al borde */
+            body .c-subir.al_borde {
+                right: 25px;
+            }
+
+            /* Columnas de Bootstrap: dependen de la pantalla, aqui se apilan segun el
+                  espacio que deja el formulario */
+            @container main (max-width: 767px) {
+                body .seccion_como_logramos .lista_items .row > [class*="col-"] {
+                    flex: 0 0 100%;
+                    width: 100%;
+                    max-width: 400px;
+                    margin: 0 auto;
+                }
+            }
+
+            @container main (max-width: 640px) {
+                body .metodo > .row > [class*="col-"] {
+                    flex: 0 0 100%;
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                body .metodo picture {
+                    max-width: 360px;
+                    margin: 0 auto 25px;
+                }
+            }
+        }
+
+        @media (min-width: 992px) {
+            :root {
+                --form-lateral-w: 340px;
+                --menu-fijo-h: 70px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            :root {
+                --form-lateral-w: 400px;
+            }
+
+            body .seccion_formulario {
+                padding-left: 30px;
+                padding-right: 30px;
             }
         }
 
@@ -729,57 +852,42 @@
             }
         }
 
-        @media (min-width: 1200px) and (max-width: 1399.98px) {
-            body .seccion_menu_desktop ul {
-                gap: 8px;
-            }
-
-            body .seccion_menu_desktop ul li {
-                margin-right: 0;
-                white-space: nowrap;
-            }
+        /* Sticky en vez de fixed: el menu se queda arriba sin que el contenido salte */
+        body .seccion_menu_desktop,
+        body .seccion_menu_desktop.menu_estatico {
+            position: sticky;
+            top: 0;
         }
 
-        /* Laptops con poca altura: formulario compacto para que se vea el botón */
-        @media (min-width: 1200px) and (max-height: 820px) {
+        /* Laptops de poca altura: se compacta para que Enviar quede a la vista */
+        @media (min-width: 768px) and (max-height: 720px) {
             body .seccion_formulario {
-                padding: 10px 25px;
+                padding-top: 8px;
+                padding-bottom: 8px;
             }
 
-            body .seccion_formulario .caja {
-                padding: 16px 22px;
-                border-radius: 28px;
-            }
-
-            body .seccion_formulario .caja .txt p.completa {
-                margin-bottom: 0;
-                font-size: 1.1rem;
+            body .seccion_formulario .caja .txt .tarjeta {
+                margin-bottom: 6px;
             }
 
             body .seccion_formulario .caja .txt .tarjeta img {
-                width: 150px;
-                margin-left: -11px;
+                width: 105px;
             }
 
             body .seccion_formulario .c-hs-form .hs-form-field {
                 margin-bottom: 4px;
             }
 
-            body .seccion_formulario .c-hs-form .hs-form-field label {
-                margin-bottom: 3px;
-            }
-
-            body .seccion_formulario .c-hs-form .hs-form-field .input input,
-            body .seccion_formulario .c-hs-form .hs-form-field .input select {
-                padding: 4px 12px;
+            body .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-intl-phone.hs-form-field > label,
+            body .seccion_formulario .c-hs-form .hs-fieldtype-select.hs-form-field > label {
+                margin-bottom: 2px;
+                font-size: 13px;
             }
 
             body .seccion_formulario .c-hs-form ul.inputs-list {
-                margin-bottom: 4px;
-            }
-
-            body .seccion_formulario .c-hs-form .hs-submit {
-                padding-top: 4px;
+                margin-bottom: 0;
             }
         }
 
@@ -1449,6 +1557,9 @@
     <!-- END MENU -->
 
 
+    <!-- LAYOUT: contenido + formulario lateral (tablet y escritorio) -->
+    <div class="layout_form">
+
     <!-- FORM -->
     <div class="seccion_formulario formulario" id="form_principal"
         style="background-image: url(https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/kidteens-bg-FORM.png);">
@@ -1594,20 +1705,22 @@
     </div>
     <!-- END FORM -->
 
+    <div class="layout_form__main">
+
 
     <!-- Nube: aprende jugando -->
     <section class="seccion_nube">
         <div class="nube">
             <div class="nube_fondo">
                 <p class="nube_intro reveal reveal_down_1">
-                    <span class="linea"><i>En</i> Berlitz, <i>tu hijo</i> construye su <br class="d-md-none">base en inglés</span>
-                    <span class="linea">desde lo cotidiano, <br class="d-md-none"><i>tal como</i> conversa en casa.</span>
+                    <span class="linea"><i>En</i> Berlitz, <i>tu hijo</i> construye su <br class="solo_mob">base en inglés</span>
+                    <span class="linea">desde lo cotidiano, <br class="solo_mob"><i>tal como</i> conversa en casa.</span>
                 </p>
                 <p class="nube_titulo">
-                    <span class="linea reveal reveal_left_1">A través <span class="resaltado">de <br class="d-md-none"><span class="resaltado_mob">juegos,</span></span></span>
-                    <span class="linea reveal reveal_left_1">dinámicas y <br class="d-md-none">charlas reales,</span>
-                    <span class="linea reveal reveal_right_1">siempre en <br class="d-md-none">inglés,</span>
-                    <span class="linea inclinada reveal reveal_left_2">gana seguridad <br class="d-md-none">mientras</span>
+                    <span class="linea reveal reveal_left_1">A través <span class="resaltado">de <br class="solo_mob"><span class="resaltado_mob">juegos,</span></span></span>
+                    <span class="linea reveal reveal_left_1">dinámicas y <br class="solo_mob">charlas reales,</span>
+                    <span class="linea reveal reveal_right_1">siempre en <br class="solo_mob">inglés,</span>
+                    <span class="linea inclinada reveal reveal_left_2">gana seguridad <br class="solo_mob">mientras</span>
                     <span class="linea divierte reveal reveal_right_2"><i>se</i> divierte.</span>
                 </p>
                 <img class="nube_celular reveal reveal_scale_2" alt=""
@@ -1619,7 +1732,7 @@
                 </svg>
             </div>
             <p class="nube_cierre reveal reveal_left_1">
-                <span class="linea">Así lo que empieza en una <br class="d-md-none"><b>clase online</b> lo conduce hacia <br class="d-md-none">un</span>
+                <span class="linea">Así lo que empieza en una <br class="solo_mob"><b>clase online</b> lo conduce hacia <br class="solo_mob">un</span>
                 <span class="linea"><b>mundo más grande.</b></span>
             </p>
         </div>
@@ -1894,6 +2007,10 @@
         </div>
     </div>
     <!-- END METODO -->
+
+    </div>
+    </div>
+    <!-- END LAYOUT: Términos y condiciones va fuera, a todo el ancho -->
 
 
 
@@ -2624,7 +2741,7 @@
 
 
 
-    <a href="javascript:click_section('t_header')" class="c-subir active"><i class="fa fa-angle-up"></i></a>
+    <a href="javascript:click_section('t_header')" class="c-subir"><i class="fa fa-angle-up"></i></a>
 
 
     <!-- <div class="c-wsp pulse" data-bs-toggle="modal" data-bs-target="#mdl_wsp">
@@ -2693,8 +2810,8 @@
     <!-- <script src="js/revolution/extensions/revolution.extension.video.min.js"></script> -->
     <!--custom functions and script-->
     <script src="assets/js/functions.js"></script>
-    <script src="assets/js/cmln.js?v=202612"></script>
-    <script src="assets/js/animacion.js?v=202612"></script>
+    <script src="assets/js/cmln.js?v=202613"></script>
+    <script src="assets/js/animacion.js?v=202614"></script>
 
     <script src="assets/js/carrousel.js"></script>
 

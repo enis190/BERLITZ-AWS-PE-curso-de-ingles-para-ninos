@@ -31,3 +31,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// Boton "subir": oculto mientras el banner principal esta en pantalla
+document.addEventListener("DOMContentLoaded", () => {
+  const boton = document.querySelector(".c-subir");
+  const banner = document.querySelector(".banner_ninos");
+  if (!boton) return;
+
+  // Al terminar la columna del formulario, el boton pasa al borde derecho
+  const columna = document.querySelector(".layout_form");
+  if (columna) {
+    const ubicar = () => {
+      const fin = columna.getBoundingClientRect().bottom;
+      boton.classList.toggle("al_borde", fin <= boton.offsetTop);
+    };
+    window.addEventListener("scroll", ubicar, { passive: true });
+    window.addEventListener("resize", ubicar);
+    ubicar();
+  }
+
+  if (!banner || !("IntersectionObserver" in window)) {
+    boton.classList.add("active");
+    return;
+  }
+
+  new IntersectionObserver(([entry]) => {
+    boton.classList.toggle("active", !entry.isIntersecting);
+  }).observe(banner);
+});
